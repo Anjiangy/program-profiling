@@ -28,17 +28,17 @@ Agent 推理面对的不是单条请求，而是一整条 **program 生命流**�
 | 手段 | 能拿到什么 | 局限 |
 |---|---|---|
 | 真实 Agent trace 回放 | 真实系统的一次观测 | 不能改任务、工具时长、上下文、失败率，无法做敏感性分析与反事实对照 |
-| 单请求推理 benchmark | 单请求时延/吞吐 | 看不到多轮结构、工具等待、上下文增长与程序间交错 |
+| 单请求推理 benchmark | 单请求时延/吞吐 | 看不到多轮结构、工具耗时、上下文增长与程序间交错 |
 | 纯合成 sleep 脚本 | 便宜的负载压力 | 没有真实 token、真实模型决策与完整事件 |
 
 Program Profiling 的取舍是：**推理是真的，工具是假但形状可信**。
 
 - 每个 program 调用真实 OpenAI 兼容推理服务，记录 prompt/completion/cached tokens、TTFT、请求耗时、finish reason 与上下文；
 - 假工具维护内存文件与测试状态，按工具名和参数返回格式合理的结果，但不执行 shell 命令、不访问真实仓库、不改真实文件；
-- 工具等待时长由分布模型生成，支持失败注入、重试与协议错误；
+- 工具耗时由分布模型生成，支持失败注入、重试与协议错误；
 - 全部行为写入统一、严格校验的事件流，可复算、可回放、可对照。
 
-典型用途：构造可重复的多 program 并发负载，做控制面 A/B 对照（如 RTC vs MORI）、参数敏感性分析、上下文/工具等待压力测试、回归门禁与故障注入。
+典型用途：构造可重复的多 program 并发负载，做控制面 A/B 对照（如 RTC vs MORI）、参数敏感性分析、上下文/工具耗时压力测试、回归门禁与故障注入。
 
 ## 核心概念与边界
 
@@ -226,8 +226,8 @@ program-profiling validate --run logs/demo --allow-legacy-schema
 | 1. 任务与配对 | `task_set`、`task_ids`、`programs`、`pairing`（`cycle`/`cross`）、`repeats`、`seed` | 选择任务模板、程序数量、任务×profile 配对方式 |
 | 2. 推理轮次 | `max_steps`、`min_requests`、`min_tools`、`max_tools_per_turn` | 最大轮数、最低请求/工具数，以及拒绝过早 final 的规则 |
 | 3. 上下文增长 | `growth_words`、`ctx_prefix`、`growth`（multi）、`l0` | 每轮增量、初始前缀、合成路径初始/增长长度 |
-| 4. 工具时间 | `tool_time_model`、`tool_time_scale`、`long_tool_prob`、`long_tool_threshold`、`long_tool_median`、`long_tool_sigma` | 工具等待分布形状、长尾比例与长尾尺度 |
-| 5. 时间缩放 | `time_scale` | 只缩放实际 sleep/到达墙钟，不改变模型推理时间轴和模型时长统计 |
+| 4. 工具时间 | `tool_time_model`、`tool_time_scale`、`long_tool_prob`、`long_tool_threshold`、`long_tool_median`、`long_tool_sigma` | 工具耗时分布形状、长尾比例与长尾尺度 |
+| 5. 时间缩放 | `time_scale` | 只缩放实际工具耗时与到达间隔；不改变模型推理耗时与模型时长统计 |
 | 6. 失败与协议 | `p_fail`、`joint_outcome`、协议错误/重试设置 | 工具失败注入、失败与模型自然失败的区分、坏 JSON 处理 |
 | 7. 并发与到达 | `jobs`、`--arrival-model`（`sync`/`poisson`/`bursty`）、`arrival_rate`、`arrival_shape`、`arrival_offsets` | 并发度、起始偏移与同步/泊松/突发到达 |
 | 8. 运行接口 | `--engine`、`--api`、`--model`、`--non-stream`、`--request-timeout`、`--max-retries`、`--retry-backoff`、`--transcript` | 选择路径、真实服务、流式/非流式、超时重试与记录量 |
@@ -237,17 +237,17 @@ program-profiling validate --run logs/demo --allow-legacy-schema
 
 | `tool_time_model` | 行为 | 适用 |
 |---|---|---|
-| `short` | 短工具等待，类快速 view/grep/pytest | 推理受限、工具短的负载 |
-| `heavy` | 以 `long_tool_prob` 概率抽长工具（阈值 `long_tool_threshold`、中位 `long_tool_median`、sigma 控制尾部） | 长工具等待/acting 主导的负载 |
+| `short` | 短工具耗时，类快速 view/grep/pytest | 推理受限、工具短的负载 |
+| `heavy` | 以 `long_tool_prob` 概率抽长工具（阈值 `long_tool_threshold`、中位 `long_tool_median`、sigma 控制尾部） | 长工具耗时/acting 主导的负载 |
 | `mixed` | 短/长混合 | 均衡负载 |
 | `j1v3` | 按工具族从 J1 真实样本经验抽样 | 与真实工具时长分布对齐的负载 |
 | `formula` | 由 load 中 `tool_time_scale` 等参数控制的解析模型 | 兼容旧 load |
 
 ### 负载形状与“性格”
 
-- 四种典型 profile：`reasoning-heavy-short`（几乎一直在推理）、`acting-heavy-short`（工具多但短）、`acting-heavy-long`（长工具等待占墙钟大头）、`balanced-mixed`（推理/等待各半）；
+- 四种典型 profile：`reasoning-heavy-short`（几乎一直在推理）、`acting-heavy-short`（工具多但短）、`acting-heavy-long`（长工具耗时占程序总耗时大头）、`balanced-mixed`（推理耗时/工具耗时各半）；
 - 也可构造：短而偏推理、执行型、重执行、均衡混合、长轨迹（最多可达 29–48 轮）、长上下文（`ctx_prefix`/`growth_words` 构造到约 29k context）、失败/重试、同步/错峰/突发到达与 `jobs` 并发；
-- 每组 profile 的真实推理总耗时相近时，差异几乎都来自假工具等待；`time_scale` 只压缩等待/到达时间轴，不改变模型推理时长，因此不要把缩放后的墙钟当原始时延分布。
+- 每组 profile 的推理总耗时相近时，差异几乎都来自假工具耗时；`time_scale` 只压缩实际工具耗时与到达间隔，不改变模型推理耗时，因此不能把缩放后的等待时间当作原始时延分布。
 
 ## 内置负载与参考数据
 
@@ -279,7 +279,7 @@ OUT/RUN/
 事件流（schema `harness-events/v3`）的核心事件类型包括：
 
 - `req`：一次推理请求（时间、模型/服务信息、prompt/completion/cached tokens、TTFT、请求耗时、finish reason 等）；
-- `tool`：一次假工具调用（工具名、参数、耗时/等待、是否失败、输出摘要、阶段等）；
+- `tool`：一次假工具调用（工具名、参数、工具耗时、是否失败、输出摘要、阶段等）；
 - `pause` / `control`：暂停/控制点的**记录**（不冻结时间轴，不等同于真实控制面）；
 - `final` / `summary`：程序正常结束或诊断汇总；
 - `retry`、`protocol_error` 等：重试与协议错误路径。
@@ -372,7 +372,7 @@ program-profiling/
 - **`completed` 不等于真实任务成功**：它只表示模型给出了被规则接受的 final；`protocol_error` 与 `req_error` 需分开统计。
 - **不能证明生产系统结论**：本工具不模拟 KV 缓存、显存淘汰、请求排队/调度或真实集群；`pause` 默认只是记录，时间轴不冻结。控制面（RTC/MORI、ETA、KV offload 等）必须外接实现并用记录型接口观测。
 - **模型与任务强相关**：同一负载换模型/换任务，完成率与时延可显著变化；结论必须附带配置、seed、模型与边界。
-- **时间语义**：`loop.py` 使用 Unix epoch 秒，`multi.py` 使用相对单调秒；`time_scale` 只压缩等待/到达，不压缩模型生成时间，跨路径比较前请先统一时间口径。
+- **时间语义**：`loop.py` 使用 Unix epoch 秒，`multi.py` 使用相对单调秒；`time_scale` 只压缩实际工具耗时与到达间隔，不压缩模型推理耗时，跨路径比较前请先统一时间口径。
 - **真实接口兼容性**：Program Profiling 只假设 OpenAI chat completions 的基本语义；不同服务的 usage/TTFT 细节可能不同，请以事件字段为准并保留原始响应（`--transcript`）。
 
 ## 命名与兼容
