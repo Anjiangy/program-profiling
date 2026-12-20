@@ -1,0 +1,33 @@
+{
+ "name": "showcase-concurrency",
+ "desc": "Showcase knob 5: program concurrency and arrival pattern (jobs=1 vs jobs=6 vs jobs=6+bursty) with same 6 programs; one base profile x 6 seeds",
+ "workload": "multi_turn",
+ "programs": 6,
+ "seed": 7711,
+ "pairing": "cross",
+ "repeats": 6,
+ "task_set": "single",
+ "task_ids": [
+  "pytest_e2e"
+ ],
+ "max_steps": 12,
+ "min_requests": 7,
+ "min_tools": 6,
+ "max_tokens": 200,
+ "time_scale": 1.0,
+ "max_tool_s": 0,
+ "p_fail": 0.0,
+ "joint_outcome": false,
+ "tool_time_model": "short",
+ "tool_time_scale": 1.0,
+ "growth_words": 0,
+ "ctx_prefix": 0,
+ "program_profiles": [
+  {
+   "name": "lane",
+   "max_steps": 12,
+   "min_requests": 7,
+   "min_tools": 6
+  }
+ ]
+}

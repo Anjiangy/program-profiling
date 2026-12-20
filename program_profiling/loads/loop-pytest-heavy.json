@@ -1,0 +1,30 @@
+{
+  "name": "loop-pytest-heavy",
+  "desc": "P1 benchmark scenario: e2e pytest-heavy task, heavy long-tail tools (quota 55%, median 45s) plus mixed profile, 2 programs x 12 turns",
+  "workload": "multi_turn",
+  "programs": 2,
+  "turns": 12,
+  "seed": 202,
+  "max_steps": 12,
+  "time_scale": 0.002,
+  "task_set": "e2e",
+  "program_profiles": [
+    {
+      "name": "p0-heavy",
+      "tool_time_model": "heavy",
+      "long_tool_prob": 0.55,
+      "long_tool_threshold": 30,
+      "long_tool_median": 45,
+      "long_tool_sigma": 0.55,
+      "turns": 12,
+      "max_steps": 12
+    },
+    {
+      "name": "p1-mixed-fail",
+      "tool_time_model": "mixed",
+      "turns": 12,
+      "max_steps": 12,
+      "p_fail": 0.1
+    }
+  ]
+}

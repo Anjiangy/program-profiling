@@ -1,0 +1,46 @@
+{
+ "name": "calibrated-tool-call",
+ "desc": "tool_call workload; inf_s/inf_ctx_us/growth/growth_sigma from calibrate.py (OLS infer wall ~ prompt_tokens + per-turn prompt delta); Mooncake-style Poisson arrivals; FreeInference-style lognormal pause windows",
+ "workload": "tool_call",
+ "programs": 4,
+ "turns": 10,
+ "seed": 41,
+ "l0": 8000,
+ "growth": 778,
+ "growth_sigma": 1.3715,
+ "inf_s": 4.4313,
+ "inf_ctx_us": 134.0,
+ "time_scale": 0.005,
+ "max_tool_s": 60,
+ "arrival_model": "poisson",
+ "arrival_rate": 2.0,
+ "pause_model": "lognormal",
+ "pause_prob": 0.25,
+ "pause_median": 4.0,
+ "tool_mix": [
+  [
+   "view_file",
+   8
+  ],
+  [
+   "grep",
+   7
+  ],
+  [
+   "edit_file",
+   5
+  ],
+  [
+   "run_pytest",
+   35
+  ],
+  [
+   "run_build",
+   30
+  ],
+  [
+   "batch_script",
+   15
+  ]
+ ]
+}

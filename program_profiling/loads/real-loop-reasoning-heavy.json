@@ -1,0 +1,25 @@
+{
+  "name": "real-loop-reasoning-heavy",
+  "desc": "Real-backend equivalent of benchmark loop-reasoning-heavy: same 2 programs x 16 requests, long context growth; min_requests=16/min_tools=15 preserves 32 req / 30 tool mock shape.",
+  "workload": "multi_turn",
+  "programs": 2,
+  "turns": 16,
+  "seed": 404,
+  "max_steps": 16,
+  "min_requests": 16,
+  "min_tools": 15,
+  "time_scale": 0.001,
+  "task_set": "all",
+  "program_profiles": [
+    {
+      "name": "p0-short-longctx",
+      "tool_time_model": "short",
+      "growth_words": 80
+    },
+    {
+      "name": "p1-mixed-longctx",
+      "tool_time_model": "mixed",
+      "growth_words": 120
+    }
+  ]
+}

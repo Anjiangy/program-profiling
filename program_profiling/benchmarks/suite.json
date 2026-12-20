@@ -1,0 +1,134 @@
+{
+  "schema": "harness-benchmark-suite/v2",
+  "name": "harness-benchmark-p1",
+  "description": "Benchmark scenarios for the workload generator harness: CPU-reproducible mock/synthetic scenarios plus one real-backend NPU scenario checked by portability contract (digest is observation, not exact).",
+ "j1": "docs/data/j1-real-tools-v3.jsonl",
+  "real": {
+    "api": "http://127.0.0.1:18110/v1/chat/completions",
+    "model": "Qwen2.5-14B-Instruct"
+  },
+  "benchmarks": [
+    {
+      "id": "loop-unit-short",
+      "engine": "mock",
+      "load": "../loads/loop-unit-short.json",
+      "fidelity_gate": "record",
+      "description": "mock loop, 2 programs x 8 turns, short/mixed tool durations, single task"
+    },
+    {
+      "id": "loop-pytest-heavy",
+      "engine": "mock",
+      "load": "../loads/loop-pytest-heavy.json",
+      "fidelity_gate": "record",
+      "description": "mock loop, 2 programs x 12 turns, e2e task, heavy long-tail tools + mixed/failure profile"
+    },
+    {
+      "id": "loop-full-noise",
+      "engine": "mock",
+      "load": "../loads/loop-full-noise.json",
+      "fidelity_gate": "record",
+      "description": "mock loop, 4 programs x 10 turns, mixed short/mixed/heavy tools, failures and scales"
+    },
+    {
+      "id": "loop-reasoning-heavy",
+      "engine": "mock",
+      "load": "../loads/loop-reasoning-heavy.json",
+      "fidelity_gate": "record",
+      "description": "mock loop, 2 programs x 16 turns, long context growth, time_scale 0.001"
+    },
+    {
+      "id": "loop-short-tasks",
+      "engine": "mock",
+      "load": "../loads/loop-short-tasks.json",
+      "fidelity_gate": "record",
+      "description": "mock loop short-task group, 4 programs x up to 4 requests, separate min_requests/min_tools gate, joint tool outcome sampler"
+    },
+    {
+      "id": "loop-natural-stop",
+      "engine": "mock",
+      "load": "../loads/loop-natural-stop.json",
+      "fidelity_gate": "record",
+      "allow_returncodes": [0, 1],
+      "check_policy": "contract",
+      "contract": {
+        "metrics": {
+          "engine_kind": "loop",
+          "programs": 4,
+          "completed_programs": 2,
+          "incomplete_programs": 2,
+          "error_programs": 0,
+          "outcome_sum_matches_started": true
+        },
+        "min": {
+          "req": 20,
+          "final_events": 2,
+          "fake_tool_events": 19
+        },
+        "max": {
+          "req_errors": 0,
+          "protocol_errors": 0
+        },
+        "all_tools_fake": true
+      },
+      "description": "mock loop natural-stop/truncation boundary group, 4 programs with varied min_requests/min_tools including truncated and tool-gated cases"
+    },
+    {
+      "id": "multi-hetero",
+      "engine": "multi",
+      "load": "../loads/multi-hetero.json",
+      "fidelity_gate": "record",
+      "description": "synthetic multi, 4 programs x 10 turns, heterogeneous profiles (reasoning/acting, short/long tools)"
+    },
+    {
+      "id": "multi-bursty-pause",
+      "engine": "multi",
+      "load": "../loads/multi-bursty-pause.json",
+      "fidelity_gate": "record",
+      "description": "synthetic multi, 4 programs x 10 turns, bursty arrivals, frequent pause windows, mixed profiles"
+    },
+    {
+      "id": "multi-fidelity-equiv",
+      "engine": "multi",
+      "load": "../loads/equiv-j1v3.json",
+      "fidelity_gate": "equiv",
+      "description": "synthetic multi, 70 programs x 80 turns, J1 v3 empirical family distributions; sample-gated equivalence gate (requires n>=20/family and verdict=equivalent)"
+    },
+    {
+      "id": "loop-real-npu",
+      "engine": "real",
+      "load": "../loads/loop-real-npu.json",
+      "description": "real Qwen2.5-14B-Instruct reasoning via vLLM + fake tools; 2 programs x 3-6 turns, short/heavy profiles; checked by portability contract",
+      "check_policy": "contract",
+      "fidelity_gate": "record",
+      "contract": {
+        "metrics": {
+          "engine_kind": "loop",
+          "programs": 2,
+          "protocol_errors": 0,
+          "req_errors": 0
+        },
+        "min": {
+          "req": 6,
+          "tool": 4,
+          "first_token_non_null": 6,
+          "streamed_req": 6,
+          "fake_tool_events": 4,
+          "final_events": 2,
+          "prompt_tokens_sum": 1
+        },
+        "max": {
+          "req": 12,
+          "tool": 12,
+          "protocol_errors": 0,
+          "req_errors": 0
+        },
+        "all_requests_first_token": true,
+        "all_requests_streamed": true,
+        "all_tools_fake": true,
+        "all_programs_completed": true,
+        "require_model": "Qwen2.5-14B-Instruct",
+        "require_backend": "real"
+      }
+    }
+  ]
+}

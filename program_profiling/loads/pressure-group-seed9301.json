@@ -1,0 +1,78 @@
+{
+  "name": "pressure-group-seed9301",
+  "desc": "Pressure group at independent run seed 9301: long tools, failures, long trajectories",
+  "workload": "multi_turn",
+  "programs": 16,
+  "seed": 9301,
+  "max_steps": 14,
+  "min_requests": 11,
+  "min_tools": 10,
+  "max_tokens": 200,
+  "task_set": "all",
+  "task_ids": [
+    "unit",
+    "build"
+  ],
+  "time_scale": 0.2,
+  "max_tool_s": 0,
+  "p_fail": 0.0,
+  "joint_outcome": true,
+  "pairing": "cross",
+  "repeats": 2,
+  "program_profiles": [
+    {
+      "name": "p0-long-heavy",
+      "tool_time_model": "heavy",
+      "long_tool_prob": 0.7,
+      "long_tool_threshold": 30,
+      "long_tool_median": 45,
+      "long_tool_sigma": 0.55,
+      "time_scale": 0.2,
+      "p_fail": 0.0,
+      "max_steps": 14,
+      "min_requests": 11,
+      "min_tools": 10,
+      "max_tokens": 200,
+      "growth_words": 80
+    },
+    {
+      "name": "p1-failure-heavy",
+      "tool_time_model": "heavy",
+      "long_tool_prob": 0.4,
+      "long_tool_threshold": 30,
+      "long_tool_median": 45,
+      "long_tool_sigma": 0.55,
+      "time_scale": 0.2,
+      "p_fail": 0.35,
+      "max_steps": 14,
+      "min_requests": 11,
+      "min_tools": 10,
+      "max_tokens": 200,
+      "growth_words": 80
+    },
+    {
+      "name": "p2-long-trajectory",
+      "tool_time_model": "short",
+      "tool_time_scale": 1.0,
+      "time_scale": 0.2,
+      "p_fail": 0.0,
+      "max_steps": 18,
+      "min_requests": 14,
+      "min_tools": 12,
+      "max_tokens": 200,
+      "growth_words": 120
+    },
+    {
+      "name": "p3-mixed-failing",
+      "tool_time_model": "mixed",
+      "tool_time_scale": 0.4,
+      "time_scale": 0.2,
+      "p_fail": 0.25,
+      "max_steps": 16,
+      "min_requests": 12,
+      "min_tools": 10,
+      "max_tokens": 200,
+      "growth_words": 100
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+ "name": "mixed-batch",
+ "desc": "batch scripts + medium tools, big context",
+ "programs": 5,
+ "turns": 10,
+ "seed": 13,
+ "l0": 16000,
+ "growth": 2600,
+ "inf_s": 7.0,
+ "time_scale": 0.005,
+ "max_tool_s": 30,
+ "tool_mix": [
+  [
+   "view_file",
+   12
+  ],
+  [
+   "grep",
+   10
+  ],
+  [
+   "edit_file",
+   10
+  ],
+  [
+   "run_pytest",
+   16
+  ],
+  [
+   "run_build",
+   12
+  ],
+  [
+   "batch_script",
+   40
+  ]
+ ],
+ "workload": "tool_call"
+}

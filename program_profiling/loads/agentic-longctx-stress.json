@@ -1,0 +1,52 @@
+{
+  "name": "agentic-longctx-stress",
+  "desc": "Long-context agentic stress: 2 programs, up to 48 turns, 30+ turn targets, l0 24k + ~900 tokens/turn growth, mixed task outcomes",
+  "workload": "multi_turn",
+  "programs": 2,
+  "turns": 48,
+  "seed": 83,
+  "l0": 24000,
+  "growth": 900,
+  "growth_sigma": 0.25,
+  "inf_s": 2.0,
+  "inf_ctx_us": 120,
+  "time_scale": 0.0005,
+  "max_tool_s": 0,
+  "arrival_model": "poisson",
+  "arrival_rate": 2.0,
+  "arrival_shape": 2.0,
+  "pause_model": "lognormal",
+  "pause_prob": 0.10,
+  "pause_median": 4.0,
+  "tool_time_model": "short",
+  "trajectory_model": "agentic",
+  "min_turns": 30,
+  "length_model": "mixed",
+  "max_tools_per_turn": 3,
+  "tool_mix": [
+    ["view_file", 24],
+    ["grep", 20],
+    ["edit_file", 12],
+    ["run_pytest", 18],
+    ["run_build", 14],
+    ["batch_script", 12]
+  ],
+  "program_profiles": [
+    {
+      "name": "agentic-longctx-reasoning",
+      "tool_time_model": "short",
+      "inf_s": 5.0,
+      "inf_ctx_us": 120,
+      "growth": 1000,
+      "l0": 24000
+    },
+    {
+      "name": "agentic-longctx-balanced",
+      "tool_time_model": "short",
+      "inf_s": 2.0,
+      "inf_ctx_us": 120,
+      "growth": 800,
+      "l0": 16000
+    }
+  ]
+}

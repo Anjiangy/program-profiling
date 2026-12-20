@@ -1,0 +1,16 @@
+{
+  "name": "loop-real-npu-longctx32k",
+  "desc": "Legacy 32k-named real NPU load: ctx_prefix=28000 reconstructed from logs/npu-val/longctx32k-llama8b/run.json effective params. Original load_sha256 fc1289d1...; the legacy file was overwritten by the 36k load before versioning, so this restored file has a new hash.",
+  "workload": "multi_turn",
+  "programs": 1,
+  "turns": 2,
+  "seed": 1209,
+  "max_steps": 2,
+  "min_requests": 2,
+  "min_tools": 1,
+  "time_scale": 0.01,
+  "task_set": "single",
+  "max_tokens": 64,
+  "ctx_prefix": 28000,
+  "growth_words": 0
+}

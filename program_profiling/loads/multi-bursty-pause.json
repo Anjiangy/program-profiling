@@ -1,0 +1,70 @@
+{
+  "name": "multi-bursty-pause",
+  "desc": "P1 benchmark scenario: bursty arrivals, frequent pause windows, heterogeneous profiles (short/mixed/heavy), 4 programs x 10 turns",
+  "workload": "multi_turn",
+  "programs": 4,
+  "turns": 10,
+  "seed": 707,
+  "l0": 6000,
+  "growth": 800,
+  "growth_sigma": 0.2,
+  "inf_s": 3.0,
+  "inf_ctx_us": 100,
+  "time_scale": 0.005,
+  "arrival_model": "bursty",
+  "arrival_rate": 1.0,
+  "arrival_shape": 2.0,
+  "pause_model": "lognormal",
+  "pause_prob": 0.5,
+  "pause_median": 10.0,
+  "pause_lo": 0.05,
+  "pause_hi": 60.0,
+  "pause_sigma": 0.7,
+  "pause_cap": 120.0,
+  "tool_time_model": "formula",
+  "tool_time_scale": 1.0,
+  "tool_mix": [
+    ["view_file", 27],
+    ["grep", 21],
+    ["edit_file", 15],
+    ["run_pytest", 17],
+    ["run_build", 10],
+    ["batch_script", 10]
+  ],
+  "program_profiles": [
+    {
+      "name": "p0-short",
+      "tool_time_model": "short",
+      "inf_s": 3.0,
+      "growth": 800,
+      "l0": 6000
+    },
+    {
+      "name": "p1-mixed",
+      "tool_time_model": "mixed",
+      "inf_s": 2.5,
+      "growth": 700,
+      "l0": 6000,
+      "p_fail": 0.05
+    },
+    {
+      "name": "p2-heavy",
+      "tool_time_model": "heavy",
+      "long_tool_prob": 0.6,
+      "long_tool_threshold": 30,
+      "long_tool_median": 45,
+      "long_tool_sigma": 0.55,
+      "inf_s": 2.0,
+      "growth": 700,
+      "l0": 6000
+    },
+    {
+      "name": "p3-short-fail",
+      "tool_time_model": "short",
+      "inf_s": 3.5,
+      "growth": 900,
+      "l0": 6000,
+      "p_fail": 0.1
+    }
+  ]
+}

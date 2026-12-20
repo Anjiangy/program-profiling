@@ -1,0 +1,25 @@
+{
+  "name": "loop-unit-short",
+  "desc": "P1 benchmark scenario: short tool durations, mock loop engine, 2 programs x 8 turns, single-task prompt",
+  "workload": "multi_turn",
+  "programs": 2,
+  "turns": 8,
+  "seed": 101,
+  "max_steps": 8,
+  "time_scale": 0.01,
+  "task_set": "single",
+  "program_profiles": [
+    {
+      "name": "p0-short",
+      "tool_time_model": "short",
+      "turns": 8,
+      "max_steps": 8
+    },
+    {
+      "name": "p1-mixed",
+      "tool_time_model": "mixed",
+      "turns": 8,
+      "max_steps": 8
+    }
+  ]
+}

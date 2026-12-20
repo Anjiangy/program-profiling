@@ -1,0 +1,44 @@
+{
+ "name": "tool-heavy-55",
+ "desc": "heavy tool load: tool_time_model=heavy, long_tool_prob=0.55 -> expected >=55% of tools are long (>=30 s); max_tool_s=0 keeps the full tail",
+ "workload": "tool_call",
+ "programs": 4,
+ "turns": 10,
+ "seed": 41,
+ "l0": 13000,
+ "growth": 1500,
+ "inf_s": 6.0,
+ "time_scale": 0,
+ "max_tool_s": 0,
+ "tool_time_model": "heavy",
+ "long_tool_prob": 0.55,
+ "long_tool_threshold": 30.0,
+ "long_tool_median": 45.0,
+ "long_tool_sigma": 0.55,
+ "tool_mix": [
+  [
+   "view_file",
+   8
+  ],
+  [
+   "grep",
+   7
+  ],
+  [
+   "edit_file",
+   5
+  ],
+  [
+   "run_pytest",
+   35
+  ],
+  [
+   "run_build",
+   30
+  ],
+  [
+   "batch_script",
+   15
+  ]
+ ]
+}

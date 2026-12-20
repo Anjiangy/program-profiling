@@ -1,0 +1,9 @@
+ThunderAgent Controller Mod
+Includes a namespaced snapshot of request_control_plane from
+intellistream/vllm-workflow-aware-serving (author: Yancan Mao).
+The source project declares Apache-2.0 in pyproject.toml.
+Exact source commit and file digests are recorded in PROVENANCE.json.
+ThunderAgent scheduling algorithm attribution:
+https://github.com/ThunderAgent-org/ThunderAgent
+https://arxiv.org/abs/2602.13692
+This reproduction is not affiliated with or certified by the upstream authors.

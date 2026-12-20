@@ -1,0 +1,21 @@
+{
+  "name": "loop-real-npu-longctx",
+  "desc": "Real NPU long-context / prefix-cache probe: ~8k-token shared prefix, two sequential programs, real model with fake tools",
+  "workload": "multi_turn",
+  "programs": 2,
+  "turns": 4,
+  "seed": 1207,
+  "max_steps": 6,
+  "min_requests": 2,
+  "min_tools": 1,
+  "time_scale": 0.01,
+  "task_set": "single",
+  "joint_outcome": true,
+  "max_tokens": 160,
+  "ctx_prefix": 8000,
+  "growth_words": 200,
+  "program_profiles": [
+    {"name": "p0-longctx", "turns": 4, "max_steps": 6, "min_requests": 2, "min_tools": 1, "ctx_prefix": 8000, "growth_words": 200},
+    {"name": "p1-longctx", "turns": 4, "max_steps": 6, "min_requests": 2, "min_tools": 1, "ctx_prefix": 8000, "growth_words": 200}
+  ]
+}

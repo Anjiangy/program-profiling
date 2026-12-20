@@ -1,0 +1,43 @@
+{
+  "name": "custom-example",
+  "desc": "Minimal custom load: two programs, one reasoning-biased and one acting-biased, safe for mock runs.",
+  "workload": "multi_turn",
+  "programs": 2,
+  "turns": 6,
+  "seed": 101,
+  "l0": 1200,
+  "growth": 180,
+  "growth_sigma": 0.1,
+  "inf_s": 0.6,
+  "inf_ctx_us": 0,
+  "time_scale": 0.001,
+  "max_tool_s": 0,
+  "arrival_model": "sync",
+  "arrival_rate": 2.0,
+  "pause_model": "none",
+  "pause_prob": 0.0,
+  "tool_time_model": "short",
+  "tool_time_scale": 1.0,
+  "max_steps": 8,
+  "min_requests": 2,
+  "min_tools": 2,
+  "tool_mix": [
+    ["view_file", 50],
+    ["grep", 30],
+    ["run_pytest", 20]
+  ],
+  "program_profiles": [
+    {
+      "name": "reasoning-short",
+      "tool_time_model": "short",
+      "inf_s": 1.2,
+      "growth": 220
+    },
+    {
+      "name": "acting-short",
+      "tool_time_model": "short",
+      "inf_s": 0.2,
+      "growth": 120
+    }
+  ]
+}

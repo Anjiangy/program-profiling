@@ -1,0 +1,28 @@
+{
+  "name": "loop-real-npu",
+  "desc": "P1 real-backend scenario: real Qwen2.5-14B-Instruct reasoning via OpenAI-compatible vLLM; tools are fake (tool_time sampled, no real command execution); 2 programs x 3-6 turns, time_scale 0.01, short/heavy profiles.",
+  "workload": "multi_turn",
+  "programs": 2,
+  "turns": 4,
+  "seed": 909,
+  "max_steps": 6,
+  "time_scale": 0.01,
+  "task_set": "single",
+  "program_profiles": [
+    {
+      "name": "p0-real-short",
+      "min_steps": 3,
+      "max_steps": 6,
+      "max_tokens": 160,
+      "tool_time_model": "short"
+    },
+    {
+      "name": "p1-real-heavy",
+      "min_steps": 3,
+      "max_steps": 6,
+      "max_tokens": 160,
+      "tool_time_model": "heavy",
+      "long_tool_prob": 0.3
+    }
+  ]
+}

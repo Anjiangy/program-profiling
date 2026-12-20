@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.bash text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+VERSION text eol=lf
+install.sh text eol=lf
+bin/program-profiling text eol=lf
+*.cmd text eol=crlf
+*.html text eol=lf

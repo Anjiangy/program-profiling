@@ -1,0 +1,20 @@
+{
+ "tools": [
+  "view_file",
+  "grep",
+  "edit_file",
+  "run_pytest",
+  "run_build",
+  "batch_script"
+ ],
+ "features": [
+  "tool_onehotx6",
+  "log1p_scale",
+  "log1p_ctx",
+  "step",
+  "hist_median",
+  "hist_count/50"
+ ],
+ "n_train": 612,
+ "train_log_mae": 0.1276
+}

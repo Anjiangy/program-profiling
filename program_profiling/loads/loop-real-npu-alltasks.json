@@ -1,0 +1,19 @@
+{
+  "name": "loop-real-npu-alltasks",
+  "desc": "Real-model mixed task-set sample: Qwen2.5-14B-Instruct with fake tools across all 9 SWE-smith-like tasks",
+  "workload": "multi_turn",
+  "programs": 2,
+  "turns": 4,
+  "seed": 909,
+  "max_steps": 6,
+  "min_requests": 3,
+  "min_tools": 1,
+  "time_scale": 0.01,
+  "task_set": "all",
+  "max_tokens": 120,
+  "tool_time_model": "mixed",
+  "program_profiles": [
+    {"name": "p0-short", "min_requests": 3, "max_steps": 6, "max_tokens": 120, "tool_time_model": "short"},
+    {"name": "p1-heavy", "min_requests": 3, "max_steps": 6, "max_tokens": 120, "tool_time_model": "heavy", "long_tool_prob": 0.3}
+  ]
+}

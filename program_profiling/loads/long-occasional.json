@@ -1,0 +1,39 @@
+{
+ "name": "long-occasional",
+ "desc": "mostly short, occasional long build/pytest",
+ "programs": 4,
+ "turns": 10,
+ "seed": 12,
+ "l0": 12000,
+ "growth": 1400,
+ "inf_s": 6.0,
+ "time_scale": 0.005,
+ "max_tool_s": 15,
+ "tool_mix": [
+  [
+   "view_file",
+   18
+  ],
+  [
+   "grep",
+   12
+  ],
+  [
+   "edit_file",
+   12
+  ],
+  [
+   "run_pytest",
+   20
+  ],
+  [
+   "run_build",
+   18
+  ],
+  [
+   "batch_script",
+   20
+  ]
+ ],
+ "workload": "tool_call"
+}

@@ -1,0 +1,39 @@
+{
+ "name": "long-heavy",
+ "desc": "long tools dominate (pytest/build), to populate >30s windows",
+ "programs": 4,
+ "turns": 10,
+ "seed": 21,
+ "l0": 13000,
+ "growth": 1500,
+ "inf_s": 6.0,
+ "time_scale": 0,
+ "max_tool_s": 60,
+ "tool_mix": [
+  [
+   "view_file",
+   8
+  ],
+  [
+   "grep",
+   7
+  ],
+  [
+   "edit_file",
+   5
+  ],
+  [
+   "run_pytest",
+   35
+  ],
+  [
+   "run_build",
+   30
+  ],
+  [
+   "batch_script",
+   15
+  ]
+ ],
+ "workload": "tool_call"
+}

@@ -1,0 +1,84 @@
+{
+ "name": "heterogeneous-flow",
+ "desc": "four programs with deliberately different life flows (>=10 turns each): reasoning-heavy with short tools, acting-heavy with short tools, acting-heavy with long tools, balanced mixed; used for the swimlane showcase and detailed life-flow records",
+ "workload": "multi_turn",
+ "programs": 4,
+ "turns": 10,
+ "seed": 61,
+ "l0": 8000,
+ "growth": 900,
+ "growth_sigma": 0.2,
+ "inf_s": 4.0,
+ "inf_ctx_us": 120,
+ "time_scale": 0.002,
+ "max_tool_s": 0,
+ "arrival_model": "sync",
+ "arrival_rate": 2.0,
+ "pause_model": "lognormal",
+ "pause_prob": 0.15,
+ "pause_median": 4.0,
+ "tool_time_model": "formula",
+ "tool_time_scale": 1.0,
+ "tool_mix": [
+  [
+   "view_file",
+   26
+  ],
+  [
+   "grep",
+   20
+  ],
+  [
+   "edit_file",
+   16
+  ],
+  [
+   "run_pytest",
+   18
+  ],
+  [
+   "run_build",
+   10
+  ],
+  [
+   "batch_script",
+   10
+  ]
+ ],
+ "program_profiles": [
+  {
+   "name": "p0-reasoning-heavy-short",
+   "tool_time_model": "short",
+   "inf_s": 9.0,
+   "inf_ctx_us": 120,
+   "growth": 1200,
+   "l0": 8000
+  },
+  {
+   "name": "p1-acting-heavy-short",
+   "tool_time_model": "short",
+   "inf_s": 0.25,
+   "inf_ctx_us": 0,
+   "growth": 300,
+   "l0": 4000
+  },
+  {
+   "name": "p2-acting-heavy-long",
+   "tool_time_model": "heavy",
+   "long_tool_prob": 0.6,
+   "long_tool_threshold": 30,
+   "long_tool_median": 45,
+   "long_tool_sigma": 0.55,
+   "inf_s": 2.0,
+   "growth": 700,
+   "l0": 8000
+  },
+  {
+   "name": "p3-balanced-mixed",
+   "tool_time_model": "mixed",
+   "inf_s": 20.0,
+   "growth": 900,
+   "l0": 8000
+  }
+ ]
+}

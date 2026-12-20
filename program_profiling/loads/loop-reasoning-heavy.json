@@ -1,0 +1,27 @@
+{
+  "name": "loop-reasoning-heavy",
+  "desc": "P1 benchmark scenario: few tool-heavy steps, long context growth, 2 programs x 16 turns, time_scale 0.001",
+  "workload": "multi_turn",
+  "programs": 2,
+  "turns": 16,
+  "seed": 404,
+  "max_steps": 16,
+  "time_scale": 0.001,
+  "task_set": "all",
+  "program_profiles": [
+    {
+      "name": "p0-short-longctx",
+      "tool_time_model": "short",
+      "turns": 16,
+      "max_steps": 16,
+      "growth_words": 80
+    },
+    {
+      "name": "p1-mixed-longctx",
+      "tool_time_model": "mixed",
+      "turns": 16,
+      "max_steps": 16,
+      "growth_words": 120
+    }
+  ]
+}

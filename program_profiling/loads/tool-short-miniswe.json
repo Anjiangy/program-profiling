@@ -1,0 +1,41 @@
+{
+ "name": "tool-short-miniswe",
+ "desc": "mini-swe-agent-like light tools: tool_time_model=short (family medians 0.06-2.5 s, cap 8 s), many short turns",
+ "workload": "multi_turn",
+ "programs": 4,
+ "turns": 10,
+ "seed": 31,
+ "l0": 8000,
+ "growth": 900,
+ "inf_s": 5.0,
+ "time_scale": 0.005,
+ "max_tool_s": 0,
+ "tool_time_model": "short",
+ "tool_time_scale": 1.0,
+ "tool_mix": [
+  [
+   "view_file",
+   40
+  ],
+  [
+   "grep",
+   30
+  ],
+  [
+   "edit_file",
+   15
+  ],
+  [
+   "run_pytest",
+   10
+  ],
+  [
+   "run_build",
+   0
+  ],
+  [
+   "batch_script",
+   5
+  ]
+ ]
+}

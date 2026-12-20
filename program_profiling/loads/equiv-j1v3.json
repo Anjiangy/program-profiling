@@ -1,0 +1,33 @@
+{
+ "name": "equiv-j1v3",
+ "desc": "J1 v3 empirical tool-duration model for the sample-gated equivalence benchmark: 70 programs x 80 turns, four families, family weights proportional to J1 v3 counts, no edit_file/batch_script (batch_script p90 cannot pass the declared equivalence margin at any n; edit_file has no J1 v3 reference)",
+ "workload": "tool_call",
+ "programs": 70,
+ "turns": 80,
+ "seed": 73,
+ "l0": 12000,
+ "growth": 1400,
+ "inf_s": 2.0,
+ "time_scale": 0.01,
+ "max_tool_s": 0,
+ "tool_time_model": "j1v3",
+ "tool_time_scale": 1.0,
+ "tool_mix": [
+  [
+   "view_file",
+   2866
+  ],
+  [
+   "grep",
+   821
+  ],
+  [
+   "run_pytest",
+   3450
+  ],
+  [
+   "run_build",
+   4127
+  ]
+ ]
+}

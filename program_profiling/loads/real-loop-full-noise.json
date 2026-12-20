@@ -1,0 +1,38 @@
+{
+  "name": "real-loop-full-noise",
+  "desc": "Real-backend equivalent of benchmark loop-full-noise: same 4 programs x 10 requests, short/mixed/heavy tools, failures, time scales; min_requests=10/min_tools=9 preserves 40 req / 36 tool mock shape.",
+  "workload": "multi_turn",
+  "programs": 4,
+  "turns": 10,
+  "seed": 303,
+  "max_steps": 10,
+  "min_requests": 10,
+  "min_tools": 9,
+  "time_scale": 0.005,
+  "task_set": "all",
+  "program_profiles": [
+    {
+      "name": "p0-short",
+      "tool_time_model": "short",
+      "p_fail": 0.0
+    },
+    {
+      "name": "p1-mixed-fail15",
+      "tool_time_model": "mixed",
+      "p_fail": 0.15,
+      "tool_time_scale": 0.5
+    },
+    {
+      "name": "p2-heavy25",
+      "tool_time_model": "heavy",
+      "long_tool_prob": 0.25,
+      "time_scale": 0.002
+    },
+    {
+      "name": "p3-mixed-fail30",
+      "tool_time_model": "mixed",
+      "p_fail": 0.3,
+      "tool_time_scale": 1.5
+    }
+  ]
+}

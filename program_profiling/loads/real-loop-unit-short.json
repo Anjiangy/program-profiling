@@ -1,0 +1,23 @@
+{
+  "name": "real-loop-unit-short",
+  "desc": "Real-backend equivalent of benchmark loop-unit-short: same 2 programs x 8 requests, single task, short/mixed fake tools. Adds min_requests=8/min_tools=7 to preserve the 16 req / 14 tool shape of the mock scenario.",
+  "workload": "multi_turn",
+  "programs": 2,
+  "turns": 8,
+  "seed": 101,
+  "max_steps": 8,
+  "min_requests": 8,
+  "min_tools": 7,
+  "time_scale": 0.01,
+  "task_set": "single",
+  "program_profiles": [
+    {
+      "name": "p0-short",
+      "tool_time_model": "short"
+    },
+    {
+      "name": "p1-mixed",
+      "tool_time_model": "mixed"
+    }
+  ]
+}

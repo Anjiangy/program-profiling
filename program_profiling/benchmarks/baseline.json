@@ -1,0 +1,1675 @@
+{
+  "benchmarks": {
+    "loop-full-noise": {
+      "allow_returncodes": [
+        0
+      ],
+      "backend": "mock",
+      "check_policy": "exact",
+      "config_fp": "df73c8fe8dbc6accb0fe8612aaedd719eb6a5052924ce2f4f1b2cdc40410b19b",
+      "digest": "7ed84488610f09813f75628c481c0319d0f51ecec23762ff5163ae635332d574",
+      "engine": "mock",
+      "events_schema": "harness-events/v3",
+      "fidelity": {
+        "equivalence": {
+          "coverage_complete": false,
+          "definition": "equivalent = n gate met and all 95% CIs inside margins for every reference family exercised by the harness; reference families absent from the harness are listed in not_exercised_families (tool_mix metrics report coverage) and do not by themselves block the per-family verdict; deviates = CI wholly outside a margin or point beyond deviation bound; inconclusive = CI straddles margin; insufficient_n = below sample gate; no_reference = family absent from J1",
+          "families": {
+            "batch_script": {
+              "metrics": {},
+              "n_harness": 0,
+              "n_j1": 1765,
+              "reason": "sample-size gate not met (harness 0 < 20 or J1 1765 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "edit_file": {
+              "metrics": {},
+              "n_harness": 4,
+              "n_j1": 0,
+              "reason": "no J1 reference rows for this family",
+              "status": "no_reference"
+            },
+            "grep": {
+              "metrics": {},
+              "n_harness": 12,
+              "n_j1": 821,
+              "reason": "sample-size gate not met (harness 12 < 20 or J1 821 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_build": {
+              "metrics": {},
+              "n_harness": 0,
+              "n_j1": 4127,
+              "reason": "sample-size gate not met (harness 0 < 20 or J1 4127 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_pytest": {
+              "metrics": {},
+              "n_harness": 7,
+              "n_j1": 3450,
+              "reason": "sample-size gate not met (harness 7 < 20 or J1 3450 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "view_file": {
+              "metrics": {},
+              "n_harness": 13,
+              "n_j1": 2866,
+              "reason": "sample-size gate not met (harness 13 < 20 or J1 2866 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            }
+          },
+          "margins": {
+            "failure_rate_diff_note": "descriptive only; J1 failure uses shell rc!=0",
+            "ks": [
+              0.0,
+              0.4
+            ],
+            "median_ratio": [
+              0.5,
+              2.0
+            ],
+            "p90_ratio": [
+              0.4,
+              2.5
+            ]
+          },
+          "method": "TOST-style percentile bootstrap equivalence test (pre-registered margins)",
+          "not_exercised_families": [
+            "batch_script",
+            "run_build"
+          ],
+          "overall_tool_status": "deviates",
+          "sample_size_gate": {
+            "min_n_harness": 20,
+            "min_n_j1": 30
+          },
+          "unreferenced_families": [
+            "edit_file"
+          ],
+          "verdict": "deviates",
+          "verdict_reason": "at least one family shows a 95% bootstrap CI outside the equivalence margin / point estimate beyond deviation bound"
+        },
+        "failures": 1,
+        "j1_exists": true,
+        "j1_sha256": "f5e47cc8b092f03beed4eb47a95f9d269a714de2cae2667240aa0078946b7c8d",
+        "reference_ok": true,
+        "report_present": true,
+        "verdict": "fail",
+        "warnings": 10
+      },
+      "fidelity_gate": "record",
+      "harness_version": "1.0.0",
+      "load": "program_profiling/loads/loop-full-noise.json",
+      "load_sha256": "8637cc67e5eaa1f8aaa9371c111db0d8cb2f3905f4b49d02d9ec8166b636e37b",
+      "metrics": {
+        "attempts": 40,
+        "cached_tokens_sum": 0,
+        "completed_programs": 4,
+        "completion_tokens_sum": 1920,
+        "engine_kind": "loop",
+        "error_programs": 0,
+        "events": 160,
+        "fake_tool_events": 36,
+        "final_events": 4,
+        "first_token_non_null": 0,
+        "incomplete_programs": 0,
+        "outcome_programs_sum": 4,
+        "outcome_sum_matches_started": true,
+        "pause": 0,
+        "pause_s_sum": 0.0,
+        "programs": 4,
+        "prompt_tokens_sum": 55200,
+        "protocol_errors": 0,
+        "req": 40,
+        "req_errors": 0,
+        "retries": 0,
+        "streamed_req": 0,
+        "summaries": 4,
+        "tool": 36,
+        "tool_actual_s_sum": 0.0,
+        "tool_failed": 9,
+        "tool_families": {
+          "edit_file": 4,
+          "grep": 12,
+          "run_pytest": 7,
+          "view_file": 13
+        },
+        "tool_long30": 1,
+        "tool_model_s_sum": 42.443
+      },
+      "source_sha256": {
+        "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "arrival.py": "1f85b0772d5cc43edd04ea1c1349cae6ab0cb61ec91629d409276a0af692d80b",
+        "backend_info.py": "8ba8386bf587f0712e4fdf7d2b2e2ff37e7d621d8de0512a62a30b328cae9bc3",
+        "events_schema.py": "da7037ecafe2f4ff0fb11e91c8947dbac8d7a6f8537ffc728ac3a80e1b67ce56",
+        "loop.py": "cb6199ed4dfb63fd1ba2031fe8ceaa400797ab6376c304da946ea86070587281",
+        "multi.py": "2c92030a5f2f68fe6ade2a90aaa51b3f589dd5072b925cd41f50437140f13a71",
+        "pauses.py": "2871da3447a611ad0d56de66f751f3c165e4999f7c2f3a123fbad2463a521c7b",
+        "phases.py": "909744001fa531ef29ef821c4228546d5cc5593e11a11042d1760d097f637454",
+        "pred_model.json": "eeba07dd508acaa1a010d5231da2386d82150853c35608aa642247dac191ba95",
+        "pred_online.py": "d52b74eb26b3e29a453b5814b2103775fba27330e0568eea563f06157b81a3fb",
+        "run.py": "fd8dc286b6aaaaf36d315459992f3b2413e2191ed8e052e6ce88f901afe7f9af",
+        "sim.py": "7f08754c74ff82e14697630bc4a2ecb99de772d56d76b45109cfdc52ba7de05c",
+        "tasks.py": "6ca56c2447659a2c4d575d10ed08a27b7258dd7a1ec30a43410b189b76d5fe2b",
+        "tool_joint.py": "af33f83390d65e383ee78268c49c77b815959d5c982ecf719b354419b8b7018c",
+        "tool_time.json": "92db4a5fe3fc68b7970ea2f8e3538ba4e174ac3510b1d9c96f8e07d93500a56b",
+        "tool_time.py": "4f2ca4712dbb661f62059c36ce22c263cebf1c98140ff36d7a1e77df17119171",
+        "tools.py": "915276fe731a6b8732b24d57cb84191559a38b2ab324d8aabe1ce3d3a358bf84",
+        "trajectory.py": "753ca948e00ba4dc80ca384f81a8387664318c229c815bd64e4f7b50edca5740",
+        "version.py": "655eba7df6c563855f5b9683ad80872c3191596b6c82b670cb90e787aed9fe1f",
+        "workload.py": "37105760dbed33c48a0370f25269d88300ab410f500eeb08045a129e873ae3d2"
+      },
+      "validation": {
+        "errors": 0,
+        "ok": true,
+        "warnings": 0
+      }
+    },
+    "loop-natural-stop": {
+      "allow_returncodes": [
+        0,
+        1
+      ],
+      "backend": "mock",
+      "check_policy": "contract",
+      "config_fp": "7d65b9c0c2f97963b5aaef4e053a5885fa133281b407495487e765fe0bc54eed",
+      "contract": {
+        "all_tools_fake": true,
+        "max": {
+          "protocol_errors": 0,
+          "req_errors": 0
+        },
+        "metrics": {
+          "completed_programs": 2,
+          "engine_kind": "loop",
+          "error_programs": 0,
+          "incomplete_programs": 2,
+          "outcome_sum_matches_started": true,
+          "programs": 4
+        },
+        "min": {
+          "fake_tool_events": 19,
+          "final_events": 2,
+          "req": 20
+        }
+      },
+      "digest": "d559f6fae9d0d166acce9eee0212a905dde246e7913b406cf2ce8006cffdc5e4",
+      "engine": "mock",
+      "events_schema": "harness-events/v3",
+      "fidelity": {
+        "equivalence": {
+          "coverage_complete": false,
+          "definition": "equivalent = n gate met and all 95% CIs inside margins for every reference family exercised by the harness; reference families absent from the harness are listed in not_exercised_families (tool_mix metrics report coverage) and do not by themselves block the per-family verdict; deviates = CI wholly outside a margin or point beyond deviation bound; inconclusive = CI straddles margin; insufficient_n = below sample gate; no_reference = family absent from J1",
+          "families": {
+            "batch_script": {
+              "metrics": {},
+              "n_harness": 1,
+              "n_j1": 1765,
+              "reason": "sample-size gate not met (harness 1 < 20 or J1 1765 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "edit_file": {
+              "metrics": {},
+              "n_harness": 3,
+              "n_j1": 0,
+              "reason": "no J1 reference rows for this family",
+              "status": "no_reference"
+            },
+            "grep": {
+              "metrics": {},
+              "n_harness": 6,
+              "n_j1": 821,
+              "reason": "sample-size gate not met (harness 6 < 20 or J1 821 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_build": {
+              "metrics": {},
+              "n_harness": 0,
+              "n_j1": 4127,
+              "reason": "sample-size gate not met (harness 0 < 20 or J1 4127 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_pytest": {
+              "metrics": {},
+              "n_harness": 2,
+              "n_j1": 3450,
+              "reason": "sample-size gate not met (harness 2 < 20 or J1 3450 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "view_file": {
+              "metrics": {},
+              "n_harness": 7,
+              "n_j1": 2866,
+              "reason": "sample-size gate not met (harness 7 < 20 or J1 2866 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            }
+          },
+          "margins": {
+            "failure_rate_diff_note": "descriptive only; J1 failure uses shell rc!=0",
+            "ks": [
+              0.0,
+              0.4
+            ],
+            "median_ratio": [
+              0.5,
+              2.0
+            ],
+            "p90_ratio": [
+              0.4,
+              2.5
+            ]
+          },
+          "method": "TOST-style percentile bootstrap equivalence test (pre-registered margins)",
+          "not_exercised_families": [
+            "run_build"
+          ],
+          "overall_tool_status": "insufficient_n",
+          "sample_size_gate": {
+            "min_n_harness": 20,
+            "min_n_j1": 30
+          },
+          "unreferenced_families": [
+            "edit_file"
+          ],
+          "verdict": "insufficient_n",
+          "verdict_reason": "sample-size gate not met for: batch_script,grep,run_build,run_pytest,view_file"
+        },
+        "failures": 2,
+        "j1_exists": true,
+        "j1_sha256": "f5e47cc8b092f03beed4eb47a95f9d269a714de2cae2667240aa0078946b7c8d",
+        "reference_ok": true,
+        "report_present": true,
+        "verdict": "fail",
+        "warnings": 7
+      },
+      "fidelity_gate": "record",
+      "harness_version": "1.0.0",
+      "load": "program_profiling/loads/loop-natural-stop.json",
+      "load_sha256": "c8d1a7cd972ae1e72219685653f68a10c8fa33e7ce549efe13537ffce3a21c6a",
+      "metrics": {
+        "attempts": 23,
+        "cached_tokens_sum": 0,
+        "completed_programs": 2,
+        "completion_tokens_sum": 1104,
+        "engine_kind": "loop",
+        "error_programs": 0,
+        "events": 92,
+        "fake_tool_events": 19,
+        "final_events": 2,
+        "first_token_non_null": 0,
+        "incomplete_programs": 2,
+        "outcome_programs_sum": 4,
+        "outcome_sum_matches_started": true,
+        "pause": 0,
+        "pause_s_sum": 0.0,
+        "programs": 4,
+        "prompt_tokens_sum": 29880,
+        "protocol_errors": 0,
+        "req": 23,
+        "req_errors": 0,
+        "retries": 0,
+        "streamed_req": 0,
+        "summaries": 4,
+        "tool": 19,
+        "tool_actual_s_sum": 0.0,
+        "tool_failed": 5,
+        "tool_families": {
+          "batch_script": 1,
+          "edit_file": 3,
+          "grep": 6,
+          "run_pytest": 2,
+          "view_file": 7
+        },
+        "tool_long30": 4,
+        "tool_model_s_sum": 318.819
+      },
+      "source_sha256": {
+        "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "arrival.py": "1f85b0772d5cc43edd04ea1c1349cae6ab0cb61ec91629d409276a0af692d80b",
+        "backend_info.py": "8ba8386bf587f0712e4fdf7d2b2e2ff37e7d621d8de0512a62a30b328cae9bc3",
+        "events_schema.py": "da7037ecafe2f4ff0fb11e91c8947dbac8d7a6f8537ffc728ac3a80e1b67ce56",
+        "loop.py": "cb6199ed4dfb63fd1ba2031fe8ceaa400797ab6376c304da946ea86070587281",
+        "multi.py": "2c92030a5f2f68fe6ade2a90aaa51b3f589dd5072b925cd41f50437140f13a71",
+        "pauses.py": "2871da3447a611ad0d56de66f751f3c165e4999f7c2f3a123fbad2463a521c7b",
+        "phases.py": "909744001fa531ef29ef821c4228546d5cc5593e11a11042d1760d097f637454",
+        "pred_model.json": "eeba07dd508acaa1a010d5231da2386d82150853c35608aa642247dac191ba95",
+        "pred_online.py": "d52b74eb26b3e29a453b5814b2103775fba27330e0568eea563f06157b81a3fb",
+        "run.py": "fd8dc286b6aaaaf36d315459992f3b2413e2191ed8e052e6ce88f901afe7f9af",
+        "sim.py": "7f08754c74ff82e14697630bc4a2ecb99de772d56d76b45109cfdc52ba7de05c",
+        "tasks.py": "6ca56c2447659a2c4d575d10ed08a27b7258dd7a1ec30a43410b189b76d5fe2b",
+        "tool_joint.py": "af33f83390d65e383ee78268c49c77b815959d5c982ecf719b354419b8b7018c",
+        "tool_time.json": "92db4a5fe3fc68b7970ea2f8e3538ba4e174ac3510b1d9c96f8e07d93500a56b",
+        "tool_time.py": "4f2ca4712dbb661f62059c36ce22c263cebf1c98140ff36d7a1e77df17119171",
+        "tools.py": "915276fe731a6b8732b24d57cb84191559a38b2ab324d8aabe1ce3d3a358bf84",
+        "trajectory.py": "753ca948e00ba4dc80ca384f81a8387664318c229c815bd64e4f7b50edca5740",
+        "version.py": "655eba7df6c563855f5b9683ad80872c3191596b6c82b670cb90e787aed9fe1f",
+        "workload.py": "37105760dbed33c48a0370f25269d88300ab410f500eeb08045a129e873ae3d2"
+      },
+      "validation": {
+        "errors": 0,
+        "ok": true,
+        "warnings": 0
+      }
+    },
+    "loop-pytest-heavy": {
+      "allow_returncodes": [
+        0
+      ],
+      "backend": "mock",
+      "check_policy": "exact",
+      "config_fp": "1197067231ac11c4e994c06e6c0b2afef5a093f55e7417dbdda2dce1dd4610ce",
+      "digest": "6514f4fe6cbdd735d975050b601dbd9a745b2d777b8e3468b044e0608e36f9ec",
+      "engine": "mock",
+      "events_schema": "harness-events/v3",
+      "fidelity": {
+        "equivalence": {
+          "coverage_complete": false,
+          "definition": "equivalent = n gate met and all 95% CIs inside margins for every reference family exercised by the harness; reference families absent from the harness are listed in not_exercised_families (tool_mix metrics report coverage) and do not by themselves block the per-family verdict; deviates = CI wholly outside a margin or point beyond deviation bound; inconclusive = CI straddles margin; insufficient_n = below sample gate; no_reference = family absent from J1",
+          "families": {
+            "batch_script": {
+              "metrics": {},
+              "n_harness": 0,
+              "n_j1": 1765,
+              "reason": "sample-size gate not met (harness 0 < 20 or J1 1765 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "edit_file": {
+              "metrics": {},
+              "n_harness": 2,
+              "n_j1": 0,
+              "reason": "no J1 reference rows for this family",
+              "status": "no_reference"
+            },
+            "grep": {
+              "metrics": {},
+              "n_harness": 8,
+              "n_j1": 821,
+              "reason": "sample-size gate not met (harness 8 < 20 or J1 821 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_build": {
+              "metrics": {},
+              "n_harness": 0,
+              "n_j1": 4127,
+              "reason": "sample-size gate not met (harness 0 < 20 or J1 4127 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_pytest": {
+              "metrics": {},
+              "n_harness": 4,
+              "n_j1": 3450,
+              "reason": "sample-size gate not met (harness 4 < 20 or J1 3450 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "view_file": {
+              "metrics": {},
+              "n_harness": 8,
+              "n_j1": 2866,
+              "reason": "sample-size gate not met (harness 8 < 20 or J1 2866 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            }
+          },
+          "margins": {
+            "failure_rate_diff_note": "descriptive only; J1 failure uses shell rc!=0",
+            "ks": [
+              0.0,
+              0.4
+            ],
+            "median_ratio": [
+              0.5,
+              2.0
+            ],
+            "p90_ratio": [
+              0.4,
+              2.5
+            ]
+          },
+          "method": "TOST-style percentile bootstrap equivalence test (pre-registered margins)",
+          "not_exercised_families": [
+            "batch_script",
+            "run_build"
+          ],
+          "overall_tool_status": "inconclusive",
+          "sample_size_gate": {
+            "min_n_harness": 20,
+            "min_n_j1": 30
+          },
+          "unreferenced_families": [
+            "edit_file"
+          ],
+          "verdict": "insufficient_n",
+          "verdict_reason": "sample-size gate not met for: batch_script,grep,run_build,run_pytest,view_file"
+        },
+        "failures": 3,
+        "j1_exists": true,
+        "j1_sha256": "f5e47cc8b092f03beed4eb47a95f9d269a714de2cae2667240aa0078946b7c8d",
+        "reference_ok": true,
+        "report_present": true,
+        "verdict": "fail",
+        "warnings": 8
+      },
+      "fidelity_gate": "record",
+      "harness_version": "1.0.0",
+      "load": "program_profiling/loads/loop-pytest-heavy.json",
+      "load_sha256": "64a0642adeabc5b841ca7f2b3ced106bd682c3ecbaf8932fc5956d2b2ee080c1",
+      "metrics": {
+        "attempts": 24,
+        "cached_tokens_sum": 0,
+        "completed_programs": 2,
+        "completion_tokens_sum": 1152,
+        "engine_kind": "loop",
+        "error_programs": 0,
+        "events": 96,
+        "fake_tool_events": 22,
+        "final_events": 2,
+        "first_token_non_null": 0,
+        "incomplete_programs": 0,
+        "outcome_programs_sum": 2,
+        "outcome_sum_matches_started": true,
+        "pause": 0,
+        "pause_s_sum": 0.0,
+        "programs": 2,
+        "prompt_tokens_sum": 34080,
+        "protocol_errors": 0,
+        "req": 24,
+        "req_errors": 0,
+        "retries": 0,
+        "streamed_req": 0,
+        "summaries": 2,
+        "tool": 22,
+        "tool_actual_s_sum": 0.0,
+        "tool_failed": 7,
+        "tool_families": {
+          "edit_file": 2,
+          "grep": 8,
+          "run_pytest": 4,
+          "view_file": 8
+        },
+        "tool_long30": 6,
+        "tool_model_s_sum": 282.273
+      },
+      "source_sha256": {
+        "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "arrival.py": "1f85b0772d5cc43edd04ea1c1349cae6ab0cb61ec91629d409276a0af692d80b",
+        "backend_info.py": "8ba8386bf587f0712e4fdf7d2b2e2ff37e7d621d8de0512a62a30b328cae9bc3",
+        "events_schema.py": "da7037ecafe2f4ff0fb11e91c8947dbac8d7a6f8537ffc728ac3a80e1b67ce56",
+        "loop.py": "cb6199ed4dfb63fd1ba2031fe8ceaa400797ab6376c304da946ea86070587281",
+        "multi.py": "2c92030a5f2f68fe6ade2a90aaa51b3f589dd5072b925cd41f50437140f13a71",
+        "pauses.py": "2871da3447a611ad0d56de66f751f3c165e4999f7c2f3a123fbad2463a521c7b",
+        "phases.py": "909744001fa531ef29ef821c4228546d5cc5593e11a11042d1760d097f637454",
+        "pred_model.json": "eeba07dd508acaa1a010d5231da2386d82150853c35608aa642247dac191ba95",
+        "pred_online.py": "d52b74eb26b3e29a453b5814b2103775fba27330e0568eea563f06157b81a3fb",
+        "run.py": "fd8dc286b6aaaaf36d315459992f3b2413e2191ed8e052e6ce88f901afe7f9af",
+        "sim.py": "7f08754c74ff82e14697630bc4a2ecb99de772d56d76b45109cfdc52ba7de05c",
+        "tasks.py": "6ca56c2447659a2c4d575d10ed08a27b7258dd7a1ec30a43410b189b76d5fe2b",
+        "tool_joint.py": "af33f83390d65e383ee78268c49c77b815959d5c982ecf719b354419b8b7018c",
+        "tool_time.json": "92db4a5fe3fc68b7970ea2f8e3538ba4e174ac3510b1d9c96f8e07d93500a56b",
+        "tool_time.py": "4f2ca4712dbb661f62059c36ce22c263cebf1c98140ff36d7a1e77df17119171",
+        "tools.py": "915276fe731a6b8732b24d57cb84191559a38b2ab324d8aabe1ce3d3a358bf84",
+        "trajectory.py": "753ca948e00ba4dc80ca384f81a8387664318c229c815bd64e4f7b50edca5740",
+        "version.py": "655eba7df6c563855f5b9683ad80872c3191596b6c82b670cb90e787aed9fe1f",
+        "workload.py": "37105760dbed33c48a0370f25269d88300ab410f500eeb08045a129e873ae3d2"
+      },
+      "validation": {
+        "errors": 0,
+        "ok": true,
+        "warnings": 0
+      }
+    },
+    "loop-reasoning-heavy": {
+      "allow_returncodes": [
+        0
+      ],
+      "backend": "mock",
+      "check_policy": "exact",
+      "config_fp": "49638edd84017db1f1319d9b641ec94b7093b8e7d7681ccddfa2a60f4d13b446",
+      "digest": "5391d53069d347ce6fe7e3080ecf674abd3f35eac81f96af46690ed83af3d484",
+      "engine": "mock",
+      "events_schema": "harness-events/v3",
+      "fidelity": {
+        "equivalence": {
+          "coverage_complete": false,
+          "definition": "equivalent = n gate met and all 95% CIs inside margins for every reference family exercised by the harness; reference families absent from the harness are listed in not_exercised_families (tool_mix metrics report coverage) and do not by themselves block the per-family verdict; deviates = CI wholly outside a margin or point beyond deviation bound; inconclusive = CI straddles margin; insufficient_n = below sample gate; no_reference = family absent from J1",
+          "families": {
+            "batch_script": {
+              "metrics": {},
+              "n_harness": 0,
+              "n_j1": 1765,
+              "reason": "sample-size gate not met (harness 0 < 20 or J1 1765 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "edit_file": {
+              "metrics": {},
+              "n_harness": 2,
+              "n_j1": 0,
+              "reason": "no J1 reference rows for this family",
+              "status": "no_reference"
+            },
+            "grep": {
+              "metrics": {},
+              "n_harness": 10,
+              "n_j1": 821,
+              "reason": "sample-size gate not met (harness 10 < 20 or J1 821 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_build": {
+              "metrics": {},
+              "n_harness": 0,
+              "n_j1": 4127,
+              "reason": "sample-size gate not met (harness 0 < 20 or J1 4127 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_pytest": {
+              "metrics": {},
+              "n_harness": 8,
+              "n_j1": 3450,
+              "reason": "sample-size gate not met (harness 8 < 20 or J1 3450 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "view_file": {
+              "metrics": {},
+              "n_harness": 10,
+              "n_j1": 2866,
+              "reason": "sample-size gate not met (harness 10 < 20 or J1 2866 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            }
+          },
+          "margins": {
+            "failure_rate_diff_note": "descriptive only; J1 failure uses shell rc!=0",
+            "ks": [
+              0.0,
+              0.4
+            ],
+            "median_ratio": [
+              0.5,
+              2.0
+            ],
+            "p90_ratio": [
+              0.4,
+              2.5
+            ]
+          },
+          "method": "TOST-style percentile bootstrap equivalence test (pre-registered margins)",
+          "not_exercised_families": [
+            "batch_script",
+            "run_build"
+          ],
+          "overall_tool_status": "deviates",
+          "sample_size_gate": {
+            "min_n_harness": 20,
+            "min_n_j1": 30
+          },
+          "unreferenced_families": [
+            "edit_file"
+          ],
+          "verdict": "deviates",
+          "verdict_reason": "at least one family shows a 95% bootstrap CI outside the equivalence margin / point estimate beyond deviation bound"
+        },
+        "failures": 0,
+        "j1_exists": true,
+        "j1_sha256": "f5e47cc8b092f03beed4eb47a95f9d269a714de2cae2667240aa0078946b7c8d",
+        "reference_ok": true,
+        "report_present": true,
+        "verdict": "warn",
+        "warnings": 7
+      },
+      "fidelity_gate": "record",
+      "harness_version": "1.0.0",
+      "load": "program_profiling/loads/loop-reasoning-heavy.json",
+      "load_sha256": "6093c8343cefcde28fac44c432018755a9b85c20fdbf6c68aa2dcd7d4311d27f",
+      "metrics": {
+        "attempts": 32,
+        "cached_tokens_sum": 0,
+        "completed_programs": 2,
+        "completion_tokens_sum": 1536,
+        "engine_kind": "loop",
+        "error_programs": 0,
+        "events": 128,
+        "fake_tool_events": 30,
+        "final_events": 2,
+        "first_token_non_null": 0,
+        "incomplete_programs": 0,
+        "outcome_programs_sum": 2,
+        "outcome_sum_matches_started": true,
+        "pause": 0,
+        "pause_s_sum": 0.0,
+        "programs": 2,
+        "prompt_tokens_sum": 48000,
+        "protocol_errors": 0,
+        "req": 32,
+        "req_errors": 0,
+        "retries": 0,
+        "streamed_req": 0,
+        "summaries": 2,
+        "tool": 30,
+        "tool_actual_s_sum": 0.0,
+        "tool_failed": 4,
+        "tool_families": {
+          "edit_file": 2,
+          "grep": 10,
+          "run_pytest": 8,
+          "view_file": 10
+        },
+        "tool_long30": 2,
+        "tool_model_s_sum": 123.735
+      },
+      "source_sha256": {
+        "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "arrival.py": "1f85b0772d5cc43edd04ea1c1349cae6ab0cb61ec91629d409276a0af692d80b",
+        "backend_info.py": "8ba8386bf587f0712e4fdf7d2b2e2ff37e7d621d8de0512a62a30b328cae9bc3",
+        "events_schema.py": "da7037ecafe2f4ff0fb11e91c8947dbac8d7a6f8537ffc728ac3a80e1b67ce56",
+        "loop.py": "cb6199ed4dfb63fd1ba2031fe8ceaa400797ab6376c304da946ea86070587281",
+        "multi.py": "2c92030a5f2f68fe6ade2a90aaa51b3f589dd5072b925cd41f50437140f13a71",
+        "pauses.py": "2871da3447a611ad0d56de66f751f3c165e4999f7c2f3a123fbad2463a521c7b",
+        "phases.py": "909744001fa531ef29ef821c4228546d5cc5593e11a11042d1760d097f637454",
+        "pred_model.json": "eeba07dd508acaa1a010d5231da2386d82150853c35608aa642247dac191ba95",
+        "pred_online.py": "d52b74eb26b3e29a453b5814b2103775fba27330e0568eea563f06157b81a3fb",
+        "run.py": "fd8dc286b6aaaaf36d315459992f3b2413e2191ed8e052e6ce88f901afe7f9af",
+        "sim.py": "7f08754c74ff82e14697630bc4a2ecb99de772d56d76b45109cfdc52ba7de05c",
+        "tasks.py": "6ca56c2447659a2c4d575d10ed08a27b7258dd7a1ec30a43410b189b76d5fe2b",
+        "tool_joint.py": "af33f83390d65e383ee78268c49c77b815959d5c982ecf719b354419b8b7018c",
+        "tool_time.json": "92db4a5fe3fc68b7970ea2f8e3538ba4e174ac3510b1d9c96f8e07d93500a56b",
+        "tool_time.py": "4f2ca4712dbb661f62059c36ce22c263cebf1c98140ff36d7a1e77df17119171",
+        "tools.py": "915276fe731a6b8732b24d57cb84191559a38b2ab324d8aabe1ce3d3a358bf84",
+        "trajectory.py": "753ca948e00ba4dc80ca384f81a8387664318c229c815bd64e4f7b50edca5740",
+        "version.py": "655eba7df6c563855f5b9683ad80872c3191596b6c82b670cb90e787aed9fe1f",
+        "workload.py": "37105760dbed33c48a0370f25269d88300ab410f500eeb08045a129e873ae3d2"
+      },
+      "validation": {
+        "errors": 0,
+        "ok": true,
+        "warnings": 0
+      }
+    },
+    "loop-short-tasks": {
+      "allow_returncodes": [
+        0
+      ],
+      "backend": "mock",
+      "check_policy": "exact",
+      "config_fp": "737ea4582954558307444ccadde35f1227aa439734468a98b9bc1c439d69ce14",
+      "digest": "ea4c5ca6a66d7953c1a4b92019cd10a86f293130a42612ab649004d4f933d5d5",
+      "engine": "mock",
+      "events_schema": "harness-events/v3",
+      "fidelity": {
+        "equivalence": {
+          "coverage_complete": false,
+          "definition": "equivalent = n gate met and all 95% CIs inside margins for every reference family exercised by the harness; reference families absent from the harness are listed in not_exercised_families (tool_mix metrics report coverage) and do not by themselves block the per-family verdict; deviates = CI wholly outside a margin or point beyond deviation bound; inconclusive = CI straddles margin; insufficient_n = below sample gate; no_reference = family absent from J1",
+          "families": {
+            "batch_script": {
+              "metrics": {},
+              "n_harness": 1,
+              "n_j1": 1765,
+              "reason": "sample-size gate not met (harness 1 < 20 or J1 1765 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "edit_file": {
+              "metrics": {},
+              "n_harness": 3,
+              "n_j1": 0,
+              "reason": "no J1 reference rows for this family",
+              "status": "no_reference"
+            },
+            "grep": {
+              "metrics": {},
+              "n_harness": 0,
+              "n_j1": 821,
+              "reason": "sample-size gate not met (harness 0 < 20 or J1 821 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_build": {
+              "metrics": {},
+              "n_harness": 0,
+              "n_j1": 4127,
+              "reason": "sample-size gate not met (harness 0 < 20 or J1 4127 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_pytest": {
+              "metrics": {},
+              "n_harness": 4,
+              "n_j1": 3450,
+              "reason": "sample-size gate not met (harness 4 < 20 or J1 3450 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "view_file": {
+              "metrics": {},
+              "n_harness": 4,
+              "n_j1": 2866,
+              "reason": "sample-size gate not met (harness 4 < 20 or J1 2866 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            }
+          },
+          "margins": {
+            "failure_rate_diff_note": "descriptive only; J1 failure uses shell rc!=0",
+            "ks": [
+              0.0,
+              0.4
+            ],
+            "median_ratio": [
+              0.5,
+              2.0
+            ],
+            "p90_ratio": [
+              0.4,
+              2.5
+            ]
+          },
+          "method": "TOST-style percentile bootstrap equivalence test (pre-registered margins)",
+          "not_exercised_families": [
+            "grep",
+            "run_build"
+          ],
+          "overall_tool_status": "insufficient_n",
+          "sample_size_gate": {
+            "min_n_harness": 20,
+            "min_n_j1": 30
+          },
+          "unreferenced_families": [
+            "edit_file"
+          ],
+          "verdict": "insufficient_n",
+          "verdict_reason": "sample-size gate not met for: batch_script,grep,run_build,run_pytest,view_file"
+        },
+        "failures": 2,
+        "j1_exists": true,
+        "j1_sha256": "f5e47cc8b092f03beed4eb47a95f9d269a714de2cae2667240aa0078946b7c8d",
+        "reference_ok": true,
+        "report_present": true,
+        "verdict": "fail",
+        "warnings": 9
+      },
+      "fidelity_gate": "record",
+      "harness_version": "1.0.0",
+      "load": "program_profiling/loads/loop-short-tasks.json",
+      "load_sha256": "4855b56348b50e3cf768dcb0646022c733fddc4fa71a55cb75c46a7a9aed878d",
+      "metrics": {
+        "attempts": 16,
+        "cached_tokens_sum": 0,
+        "completed_programs": 4,
+        "completion_tokens_sum": 768,
+        "engine_kind": "loop",
+        "error_programs": 0,
+        "events": 64,
+        "fake_tool_events": 12,
+        "final_events": 4,
+        "first_token_non_null": 0,
+        "incomplete_programs": 0,
+        "outcome_programs_sum": 4,
+        "outcome_sum_matches_started": true,
+        "pause": 0,
+        "pause_s_sum": 0.0,
+        "programs": 4,
+        "prompt_tokens_sum": 20160,
+        "protocol_errors": 0,
+        "req": 16,
+        "req_errors": 0,
+        "retries": 0,
+        "streamed_req": 0,
+        "summaries": 4,
+        "tool": 12,
+        "tool_actual_s_sum": 0.0,
+        "tool_failed": 0,
+        "tool_families": {
+          "batch_script": 1,
+          "edit_file": 3,
+          "run_pytest": 4,
+          "view_file": 4
+        },
+        "tool_long30": 0,
+        "tool_model_s_sum": 6.031
+      },
+      "source_sha256": {
+        "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "arrival.py": "1f85b0772d5cc43edd04ea1c1349cae6ab0cb61ec91629d409276a0af692d80b",
+        "backend_info.py": "8ba8386bf587f0712e4fdf7d2b2e2ff37e7d621d8de0512a62a30b328cae9bc3",
+        "events_schema.py": "da7037ecafe2f4ff0fb11e91c8947dbac8d7a6f8537ffc728ac3a80e1b67ce56",
+        "loop.py": "cb6199ed4dfb63fd1ba2031fe8ceaa400797ab6376c304da946ea86070587281",
+        "multi.py": "2c92030a5f2f68fe6ade2a90aaa51b3f589dd5072b925cd41f50437140f13a71",
+        "pauses.py": "2871da3447a611ad0d56de66f751f3c165e4999f7c2f3a123fbad2463a521c7b",
+        "phases.py": "909744001fa531ef29ef821c4228546d5cc5593e11a11042d1760d097f637454",
+        "pred_model.json": "eeba07dd508acaa1a010d5231da2386d82150853c35608aa642247dac191ba95",
+        "pred_online.py": "d52b74eb26b3e29a453b5814b2103775fba27330e0568eea563f06157b81a3fb",
+        "run.py": "fd8dc286b6aaaaf36d315459992f3b2413e2191ed8e052e6ce88f901afe7f9af",
+        "sim.py": "7f08754c74ff82e14697630bc4a2ecb99de772d56d76b45109cfdc52ba7de05c",
+        "tasks.py": "6ca56c2447659a2c4d575d10ed08a27b7258dd7a1ec30a43410b189b76d5fe2b",
+        "tool_joint.py": "af33f83390d65e383ee78268c49c77b815959d5c982ecf719b354419b8b7018c",
+        "tool_time.json": "92db4a5fe3fc68b7970ea2f8e3538ba4e174ac3510b1d9c96f8e07d93500a56b",
+        "tool_time.py": "4f2ca4712dbb661f62059c36ce22c263cebf1c98140ff36d7a1e77df17119171",
+        "tools.py": "915276fe731a6b8732b24d57cb84191559a38b2ab324d8aabe1ce3d3a358bf84",
+        "trajectory.py": "753ca948e00ba4dc80ca384f81a8387664318c229c815bd64e4f7b50edca5740",
+        "version.py": "655eba7df6c563855f5b9683ad80872c3191596b6c82b670cb90e787aed9fe1f",
+        "workload.py": "37105760dbed33c48a0370f25269d88300ab410f500eeb08045a129e873ae3d2"
+      },
+      "validation": {
+        "errors": 0,
+        "ok": true,
+        "warnings": 0
+      }
+    },
+    "loop-unit-short": {
+      "allow_returncodes": [
+        0
+      ],
+      "backend": "mock",
+      "check_policy": "exact",
+      "config_fp": "981fb3b0727288f848fec14a6f7a70836797af220442a775836eb5e374f83005",
+      "digest": "81041bbfdbfdeffbe1c0f2594855170d194ceb5e7fcdd4835ebde6e1a7f1baa7",
+      "engine": "mock",
+      "events_schema": "harness-events/v3",
+      "fidelity": {
+        "equivalence": {
+          "coverage_complete": false,
+          "definition": "equivalent = n gate met and all 95% CIs inside margins for every reference family exercised by the harness; reference families absent from the harness are listed in not_exercised_families (tool_mix metrics report coverage) and do not by themselves block the per-family verdict; deviates = CI wholly outside a margin or point beyond deviation bound; inconclusive = CI straddles margin; insufficient_n = below sample gate; no_reference = family absent from J1",
+          "families": {
+            "batch_script": {
+              "metrics": {},
+              "n_harness": 0,
+              "n_j1": 1765,
+              "reason": "sample-size gate not met (harness 0 < 20 or J1 1765 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "edit_file": {
+              "metrics": {},
+              "n_harness": 2,
+              "n_j1": 0,
+              "reason": "no J1 reference rows for this family",
+              "status": "no_reference"
+            },
+            "grep": {
+              "metrics": {},
+              "n_harness": 4,
+              "n_j1": 821,
+              "reason": "sample-size gate not met (harness 4 < 20 or J1 821 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_build": {
+              "metrics": {},
+              "n_harness": 0,
+              "n_j1": 4127,
+              "reason": "sample-size gate not met (harness 0 < 20 or J1 4127 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_pytest": {
+              "metrics": {},
+              "n_harness": 2,
+              "n_j1": 3450,
+              "reason": "sample-size gate not met (harness 2 < 20 or J1 3450 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "view_file": {
+              "metrics": {},
+              "n_harness": 6,
+              "n_j1": 2866,
+              "reason": "sample-size gate not met (harness 6 < 20 or J1 2866 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            }
+          },
+          "margins": {
+            "failure_rate_diff_note": "descriptive only; J1 failure uses shell rc!=0",
+            "ks": [
+              0.0,
+              0.4
+            ],
+            "median_ratio": [
+              0.5,
+              2.0
+            ],
+            "p90_ratio": [
+              0.4,
+              2.5
+            ]
+          },
+          "method": "TOST-style percentile bootstrap equivalence test (pre-registered margins)",
+          "not_exercised_families": [
+            "batch_script",
+            "run_build"
+          ],
+          "overall_tool_status": "insufficient_n",
+          "sample_size_gate": {
+            "min_n_harness": 20,
+            "min_n_j1": 30
+          },
+          "unreferenced_families": [
+            "edit_file"
+          ],
+          "verdict": "insufficient_n",
+          "verdict_reason": "sample-size gate not met for: batch_script,grep,run_build,run_pytest,view_file"
+        },
+        "failures": 0,
+        "j1_exists": true,
+        "j1_sha256": "f5e47cc8b092f03beed4eb47a95f9d269a714de2cae2667240aa0078946b7c8d",
+        "reference_ok": true,
+        "report_present": true,
+        "verdict": "warn",
+        "warnings": 8
+      },
+      "fidelity_gate": "record",
+      "harness_version": "1.0.0",
+      "load": "program_profiling/loads/loop-unit-short.json",
+      "load_sha256": "551d2c20275429ae8eeb8e728110971e842cf8a2dce89f8087eb239b8d57b7e6",
+      "metrics": {
+        "attempts": 16,
+        "cached_tokens_sum": 0,
+        "completed_programs": 2,
+        "completion_tokens_sum": 768,
+        "engine_kind": "loop",
+        "error_programs": 0,
+        "events": 64,
+        "fake_tool_events": 14,
+        "final_events": 2,
+        "first_token_non_null": 0,
+        "incomplete_programs": 0,
+        "outcome_programs_sum": 2,
+        "outcome_sum_matches_started": true,
+        "pause": 0,
+        "pause_s_sum": 0.0,
+        "programs": 2,
+        "prompt_tokens_sum": 21440,
+        "protocol_errors": 0,
+        "req": 16,
+        "req_errors": 0,
+        "retries": 0,
+        "streamed_req": 0,
+        "summaries": 2,
+        "tool": 14,
+        "tool_actual_s_sum": 0.0,
+        "tool_failed": 0,
+        "tool_families": {
+          "edit_file": 2,
+          "grep": 4,
+          "run_pytest": 2,
+          "view_file": 6
+        },
+        "tool_long30": 0,
+        "tool_model_s_sum": 10.42
+      },
+      "source_sha256": {
+        "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "arrival.py": "1f85b0772d5cc43edd04ea1c1349cae6ab0cb61ec91629d409276a0af692d80b",
+        "backend_info.py": "8ba8386bf587f0712e4fdf7d2b2e2ff37e7d621d8de0512a62a30b328cae9bc3",
+        "events_schema.py": "da7037ecafe2f4ff0fb11e91c8947dbac8d7a6f8537ffc728ac3a80e1b67ce56",
+        "loop.py": "cb6199ed4dfb63fd1ba2031fe8ceaa400797ab6376c304da946ea86070587281",
+        "multi.py": "2c92030a5f2f68fe6ade2a90aaa51b3f589dd5072b925cd41f50437140f13a71",
+        "pauses.py": "2871da3447a611ad0d56de66f751f3c165e4999f7c2f3a123fbad2463a521c7b",
+        "phases.py": "909744001fa531ef29ef821c4228546d5cc5593e11a11042d1760d097f637454",
+        "pred_model.json": "eeba07dd508acaa1a010d5231da2386d82150853c35608aa642247dac191ba95",
+        "pred_online.py": "d52b74eb26b3e29a453b5814b2103775fba27330e0568eea563f06157b81a3fb",
+        "run.py": "fd8dc286b6aaaaf36d315459992f3b2413e2191ed8e052e6ce88f901afe7f9af",
+        "sim.py": "7f08754c74ff82e14697630bc4a2ecb99de772d56d76b45109cfdc52ba7de05c",
+        "tasks.py": "6ca56c2447659a2c4d575d10ed08a27b7258dd7a1ec30a43410b189b76d5fe2b",
+        "tool_joint.py": "af33f83390d65e383ee78268c49c77b815959d5c982ecf719b354419b8b7018c",
+        "tool_time.json": "92db4a5fe3fc68b7970ea2f8e3538ba4e174ac3510b1d9c96f8e07d93500a56b",
+        "tool_time.py": "4f2ca4712dbb661f62059c36ce22c263cebf1c98140ff36d7a1e77df17119171",
+        "tools.py": "915276fe731a6b8732b24d57cb84191559a38b2ab324d8aabe1ce3d3a358bf84",
+        "trajectory.py": "753ca948e00ba4dc80ca384f81a8387664318c229c815bd64e4f7b50edca5740",
+        "version.py": "655eba7df6c563855f5b9683ad80872c3191596b6c82b670cb90e787aed9fe1f",
+        "workload.py": "37105760dbed33c48a0370f25269d88300ab410f500eeb08045a129e873ae3d2"
+      },
+      "validation": {
+        "errors": 0,
+        "ok": true,
+        "warnings": 0
+      }
+    },
+    "multi-bursty-pause": {
+      "allow_returncodes": [
+        0
+      ],
+      "backend": "synthetic",
+      "check_policy": "exact",
+      "config_fp": "9ae4681d560ac936a56ecb5a38f5fe2b9b79ee98e6c208703e43426d4e092b92",
+      "digest": "d8da6127be87e0bed75649c4990a4a0d51404c9e4545aee98823892461768d12",
+      "engine": "multi",
+      "events_schema": "harness-events/v3",
+      "fidelity": {
+        "equivalence": {
+          "coverage_complete": false,
+          "definition": "equivalent = n gate met and all 95% CIs inside margins for every reference family exercised by the harness; reference families absent from the harness are listed in not_exercised_families (tool_mix metrics report coverage) and do not by themselves block the per-family verdict; deviates = CI wholly outside a margin or point beyond deviation bound; inconclusive = CI straddles margin; insufficient_n = below sample gate; no_reference = family absent from J1",
+          "families": {
+            "batch_script": {
+              "metrics": {},
+              "n_harness": 2,
+              "n_j1": 1765,
+              "reason": "sample-size gate not met (harness 2 < 20 or J1 1765 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "edit_file": {
+              "metrics": {},
+              "n_harness": 6,
+              "n_j1": 0,
+              "reason": "no J1 reference rows for this family",
+              "status": "no_reference"
+            },
+            "grep": {
+              "metrics": {},
+              "n_harness": 15,
+              "n_j1": 821,
+              "reason": "sample-size gate not met (harness 15 < 20 or J1 821 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_build": {
+              "metrics": {},
+              "n_harness": 6,
+              "n_j1": 4127,
+              "reason": "sample-size gate not met (harness 6 < 20 or J1 4127 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_pytest": {
+              "metrics": {},
+              "n_harness": 4,
+              "n_j1": 3450,
+              "reason": "sample-size gate not met (harness 4 < 20 or J1 3450 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "view_file": {
+              "metrics": {},
+              "n_harness": 7,
+              "n_j1": 2866,
+              "reason": "sample-size gate not met (harness 7 < 20 or J1 2866 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            }
+          },
+          "margins": {
+            "failure_rate_diff_note": "descriptive only; J1 failure uses shell rc!=0",
+            "ks": [
+              0.0,
+              0.4
+            ],
+            "median_ratio": [
+              0.5,
+              2.0
+            ],
+            "p90_ratio": [
+              0.4,
+              2.5
+            ]
+          },
+          "method": "TOST-style percentile bootstrap equivalence test (pre-registered margins)",
+          "not_exercised_families": [],
+          "overall_tool_status": "inconclusive",
+          "sample_size_gate": {
+            "min_n_harness": 20,
+            "min_n_j1": 30
+          },
+          "unreferenced_families": [
+            "edit_file"
+          ],
+          "verdict": "insufficient_n",
+          "verdict_reason": "sample-size gate not met for: batch_script,grep,run_build,run_pytest,view_file"
+        },
+        "failures": 2,
+        "j1_exists": true,
+        "j1_sha256": "f5e47cc8b092f03beed4eb47a95f9d269a714de2cae2667240aa0078946b7c8d",
+        "reference_ok": true,
+        "report_present": true,
+        "verdict": "fail",
+        "warnings": 10
+      },
+      "fidelity_gate": "record",
+      "harness_version": "1.0.0",
+      "load": "program_profiling/loads/multi-bursty-pause.json",
+      "load_sha256": "c63c8a3c9d160bde49b86177861ed123842b0ee596d15908f2f042b16754556f",
+      "metrics": {
+        "cached_tokens_sum": 0,
+        "completed_programs": 4,
+        "completion_tokens_sum": 0,
+        "ctx_max": 15782,
+        "engine_kind": "multi",
+        "error_programs": 0,
+        "events": 224,
+        "fake_tool_events": 40,
+        "first_token": 40,
+        "first_token_non_null": 40,
+        "incomplete_programs": 0,
+        "inf_model_s_sum": 152.224,
+        "outcome_programs_sum": 4,
+        "outcome_sum_matches_started": true,
+        "pause": 18,
+        "program_end": 4,
+        "programs": 4,
+        "prompt_tokens_sum": 0,
+        "req": 40,
+        "req_end": 40,
+        "tool": 40,
+        "tool_failed": 19,
+        "tool_families": {
+          "batch_script": 2,
+          "edit_file": 6,
+          "grep": 15,
+          "run_build": 6,
+          "run_pytest": 4,
+          "view_file": 7
+        },
+        "tool_long30": 8,
+        "tool_model_s_sum": 888.421,
+        "tool_start": 40
+      },
+      "source_sha256": {
+        "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "arrival.py": "1f85b0772d5cc43edd04ea1c1349cae6ab0cb61ec91629d409276a0af692d80b",
+        "backend_info.py": "8ba8386bf587f0712e4fdf7d2b2e2ff37e7d621d8de0512a62a30b328cae9bc3",
+        "events_schema.py": "da7037ecafe2f4ff0fb11e91c8947dbac8d7a6f8537ffc728ac3a80e1b67ce56",
+        "loop.py": "cb6199ed4dfb63fd1ba2031fe8ceaa400797ab6376c304da946ea86070587281",
+        "multi.py": "2c92030a5f2f68fe6ade2a90aaa51b3f589dd5072b925cd41f50437140f13a71",
+        "pauses.py": "2871da3447a611ad0d56de66f751f3c165e4999f7c2f3a123fbad2463a521c7b",
+        "phases.py": "909744001fa531ef29ef821c4228546d5cc5593e11a11042d1760d097f637454",
+        "pred_model.json": "eeba07dd508acaa1a010d5231da2386d82150853c35608aa642247dac191ba95",
+        "pred_online.py": "d52b74eb26b3e29a453b5814b2103775fba27330e0568eea563f06157b81a3fb",
+        "run.py": "fd8dc286b6aaaaf36d315459992f3b2413e2191ed8e052e6ce88f901afe7f9af",
+        "sim.py": "7f08754c74ff82e14697630bc4a2ecb99de772d56d76b45109cfdc52ba7de05c",
+        "tasks.py": "6ca56c2447659a2c4d575d10ed08a27b7258dd7a1ec30a43410b189b76d5fe2b",
+        "tool_joint.py": "af33f83390d65e383ee78268c49c77b815959d5c982ecf719b354419b8b7018c",
+        "tool_time.json": "92db4a5fe3fc68b7970ea2f8e3538ba4e174ac3510b1d9c96f8e07d93500a56b",
+        "tool_time.py": "4f2ca4712dbb661f62059c36ce22c263cebf1c98140ff36d7a1e77df17119171",
+        "tools.py": "915276fe731a6b8732b24d57cb84191559a38b2ab324d8aabe1ce3d3a358bf84",
+        "trajectory.py": "753ca948e00ba4dc80ca384f81a8387664318c229c815bd64e4f7b50edca5740",
+        "version.py": "655eba7df6c563855f5b9683ad80872c3191596b6c82b670cb90e787aed9fe1f",
+        "workload.py": "37105760dbed33c48a0370f25269d88300ab410f500eeb08045a129e873ae3d2"
+      },
+      "validation": {
+        "errors": 0,
+        "ok": true,
+        "warnings": 0
+      }
+    },
+    "multi-fidelity-equiv": {
+      "allow_returncodes": [
+        0
+      ],
+      "backend": "synthetic",
+      "check_policy": "exact",
+      "config_fp": "e70ea4f44b90fd1bd24acd0f857e5092d2f26b7eb5ac0c90c23b881053ac074a",
+      "digest": "860caedeee8dcbf8279cfcc6015a4c04de1bc3086b8fa379cb805e96dd1f0c0e",
+      "engine": "multi",
+      "events_schema": "harness-events/v3",
+      "fidelity": {
+        "equivalence": {
+          "coverage_complete": true,
+          "definition": "equivalent = n gate met and all 95% CIs inside margins for every reference family exercised by the harness; reference families absent from the harness are listed in not_exercised_families (tool_mix metrics report coverage) and do not by themselves block the per-family verdict; deviates = CI wholly outside a margin or point beyond deviation bound; inconclusive = CI straddles margin; insufficient_n = below sample gate; no_reference = family absent from J1",
+          "families": {
+            "batch_script": {
+              "metrics": {},
+              "n_harness": 0,
+              "n_j1": 1765,
+              "reason": "sample-size gate not met (harness 0 < 20 or J1 1765 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "grep": {
+              "metrics": {
+                "ks": {
+                  "ci95": [
+                    0.0329,
+                    0.1001
+                  ],
+                  "margin": [
+                    0.0,
+                    0.4
+                  ],
+                  "point": 0.0373,
+                  "status": "equivalent"
+                },
+                "median_ratio": {
+                  "ci95": [
+                    0.9027,
+                    1.1182
+                  ],
+                  "margin": [
+                    0.5,
+                    2.0
+                  ],
+                  "point": 0.9975,
+                  "status": "equivalent"
+                },
+                "p90_ratio": {
+                  "ci95": [
+                    0.9595,
+                    1.0714
+                  ],
+                  "margin": [
+                    0.4,
+                    2.5
+                  ],
+                  "point": 0.996,
+                  "status": "equivalent"
+                }
+              },
+              "n_harness": 398,
+              "n_j1": 821,
+              "reason": "median ratio equivalent (95% CI [0.9027, 1.118] within [0.5, 2]); p90 ratio equivalent (95% CI [0.9595, 1.071] within [0.4, 2.5]); KS equivalent (95% CI [0.0329, 0.1001] <= 0.4)",
+              "status": "equivalent"
+            },
+            "run_build": {
+              "metrics": {
+                "ks": {
+                  "ci95": [
+                    0.0162,
+                    0.0447
+                  ],
+                  "margin": [
+                    0.0,
+                    0.4
+                  ],
+                  "point": 0.0169,
+                  "status": "equivalent"
+                },
+                "median_ratio": {
+                  "ci95": [
+                    0.9468,
+                    1.0518
+                  ],
+                  "margin": [
+                    0.5,
+                    2.0
+                  ],
+                  "point": 0.9935,
+                  "status": "equivalent"
+                },
+                "p90_ratio": {
+                  "ci95": [
+                    0.5062,
+                    1.5995
+                  ],
+                  "margin": [
+                    0.4,
+                    2.5
+                  ],
+                  "point": 0.9217,
+                  "status": "equivalent"
+                }
+              },
+              "n_harness": 2008,
+              "n_j1": 4127,
+              "reason": "median ratio equivalent (95% CI [0.9468, 1.052] within [0.5, 2]); p90 ratio equivalent (95% CI [0.5062, 1.599] within [0.4, 2.5]); KS equivalent (95% CI [0.0162, 0.0447] <= 0.4)",
+              "status": "equivalent"
+            },
+            "run_pytest": {
+              "metrics": {
+                "ks": {
+                  "ci95": [
+                    0.0161,
+                    0.048
+                  ],
+                  "margin": [
+                    0.0,
+                    0.4
+                  ],
+                  "point": 0.0145,
+                  "status": "equivalent"
+                },
+                "median_ratio": {
+                  "ci95": [
+                    0.9605,
+                    1.0719
+                  ],
+                  "margin": [
+                    0.5,
+                    2.0
+                  ],
+                  "point": 1.0095,
+                  "status": "equivalent"
+                },
+                "p90_ratio": {
+                  "ci95": [
+                    0.7428,
+                    1.0
+                  ],
+                  "margin": [
+                    0.4,
+                    2.5
+                  ],
+                  "point": 1.0,
+                  "status": "equivalent"
+                }
+              },
+              "n_harness": 1687,
+              "n_j1": 3450,
+              "reason": "median ratio equivalent (95% CI [0.9605, 1.072] within [0.5, 2]); p90 ratio equivalent (95% CI [0.7428, 1] within [0.4, 2.5]); KS equivalent (95% CI [0.0161, 0.048] <= 0.4)",
+              "status": "equivalent"
+            },
+            "view_file": {
+              "metrics": {
+                "ks": {
+                  "ci95": [
+                    0.0176,
+                    0.0567
+                  ],
+                  "margin": [
+                    0.0,
+                    0.4
+                  ],
+                  "point": 0.0212,
+                  "status": "equivalent"
+                },
+                "median_ratio": {
+                  "ci95": [
+                    0.9957,
+                    1.0087
+                  ],
+                  "margin": [
+                    0.5,
+                    2.0
+                  ],
+                  "point": 1.0043,
+                  "status": "equivalent"
+                },
+                "p90_ratio": {
+                  "ci95": [
+                    0.9857,
+                    1.0602
+                  ],
+                  "margin": [
+                    0.4,
+                    2.5
+                  ],
+                  "point": 1.018,
+                  "status": "equivalent"
+                }
+              },
+              "n_harness": 1507,
+              "n_j1": 2866,
+              "reason": "median ratio equivalent (95% CI [0.9957, 1.009] within [0.5, 2]); p90 ratio equivalent (95% CI [0.9857, 1.06] within [0.4, 2.5]); KS equivalent (95% CI [0.0176, 0.0567] <= 0.4)",
+              "status": "equivalent"
+            }
+          },
+          "margins": {
+            "failure_rate_diff_note": "descriptive only; J1 failure uses shell rc!=0",
+            "ks": [
+              0.0,
+              0.4
+            ],
+            "median_ratio": [
+              0.5,
+              2.0
+            ],
+            "p90_ratio": [
+              0.4,
+              2.5
+            ]
+          },
+          "method": "TOST-style percentile bootstrap equivalence test (pre-registered margins)",
+          "not_exercised_families": [
+            "batch_script"
+          ],
+          "overall_tool_status": "equivalent",
+          "sample_size_gate": {
+            "min_n_harness": 20,
+            "min_n_j1": 30
+          },
+          "unreferenced_families": [],
+          "verdict": "equivalent",
+          "verdict_reason": "all exercised reference families pass the pre-registered equivalence margins and sample gate; reference families not exercised by the harness are reported separately and do not enter the per-family verdict: batch_script"
+        },
+        "failures": 0,
+        "j1_exists": true,
+        "j1_sha256": "f5e47cc8b092f03beed4eb47a95f9d269a714de2cae2667240aa0078946b7c8d",
+        "reference_ok": true,
+        "report_present": true,
+        "verdict": "warn",
+        "warnings": 7
+      },
+      "fidelity_gate": "equiv",
+      "harness_version": "1.0.0",
+      "load": "program_profiling/loads/equiv-j1v3.json",
+      "load_sha256": "493a4f5eb6f17962842b1f3e4c3309825ad2c19e04bd258352bef362296cc928",
+      "metrics": {
+        "cached_tokens_sum": 0,
+        "completed_programs": 70,
+        "completion_tokens_sum": 0,
+        "ctx_max": 129056,
+        "engine_kind": "multi",
+        "error_programs": 0,
+        "events": 28072,
+        "fake_tool_events": 5600,
+        "first_token": 5600,
+        "first_token_non_null": 5600,
+        "incomplete_programs": 0,
+        "inf_model_s_sum": 11212.533,
+        "outcome_programs_sum": 70,
+        "outcome_sum_matches_started": true,
+        "pause": 0,
+        "program_end": 70,
+        "programs": 70,
+        "prompt_tokens_sum": 0,
+        "req": 5600,
+        "req_end": 5600,
+        "tool": 5600,
+        "tool_failed": 3655,
+        "tool_families": {
+          "grep": 398,
+          "run_build": 2008,
+          "run_pytest": 1687,
+          "view_file": 1507
+        },
+        "tool_long30": 427,
+        "tool_model_s_sum": 55324.683,
+        "tool_start": 5600
+      },
+      "source_sha256": {
+        "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "arrival.py": "1f85b0772d5cc43edd04ea1c1349cae6ab0cb61ec91629d409276a0af692d80b",
+        "backend_info.py": "8ba8386bf587f0712e4fdf7d2b2e2ff37e7d621d8de0512a62a30b328cae9bc3",
+        "events_schema.py": "da7037ecafe2f4ff0fb11e91c8947dbac8d7a6f8537ffc728ac3a80e1b67ce56",
+        "loop.py": "cb6199ed4dfb63fd1ba2031fe8ceaa400797ab6376c304da946ea86070587281",
+        "multi.py": "2c92030a5f2f68fe6ade2a90aaa51b3f589dd5072b925cd41f50437140f13a71",
+        "pauses.py": "2871da3447a611ad0d56de66f751f3c165e4999f7c2f3a123fbad2463a521c7b",
+        "phases.py": "909744001fa531ef29ef821c4228546d5cc5593e11a11042d1760d097f637454",
+        "pred_model.json": "eeba07dd508acaa1a010d5231da2386d82150853c35608aa642247dac191ba95",
+        "pred_online.py": "d52b74eb26b3e29a453b5814b2103775fba27330e0568eea563f06157b81a3fb",
+        "run.py": "fd8dc286b6aaaaf36d315459992f3b2413e2191ed8e052e6ce88f901afe7f9af",
+        "sim.py": "7f08754c74ff82e14697630bc4a2ecb99de772d56d76b45109cfdc52ba7de05c",
+        "tasks.py": "6ca56c2447659a2c4d575d10ed08a27b7258dd7a1ec30a43410b189b76d5fe2b",
+        "tool_joint.py": "af33f83390d65e383ee78268c49c77b815959d5c982ecf719b354419b8b7018c",
+        "tool_time.json": "92db4a5fe3fc68b7970ea2f8e3538ba4e174ac3510b1d9c96f8e07d93500a56b",
+        "tool_time.py": "4f2ca4712dbb661f62059c36ce22c263cebf1c98140ff36d7a1e77df17119171",
+        "tools.py": "915276fe731a6b8732b24d57cb84191559a38b2ab324d8aabe1ce3d3a358bf84",
+        "trajectory.py": "753ca948e00ba4dc80ca384f81a8387664318c229c815bd64e4f7b50edca5740",
+        "version.py": "655eba7df6c563855f5b9683ad80872c3191596b6c82b670cb90e787aed9fe1f",
+        "workload.py": "37105760dbed33c48a0370f25269d88300ab410f500eeb08045a129e873ae3d2"
+      },
+      "validation": {
+        "errors": 0,
+        "ok": true,
+        "warnings": 0
+      }
+    },
+    "multi-hetero": {
+      "allow_returncodes": [
+        0
+      ],
+      "backend": "synthetic",
+      "check_policy": "exact",
+      "config_fp": "40224946e15cd17861df90276ab19eb4c3403773a4998c94425427bbe56e1231",
+      "digest": "9fc60f8638dd029d0ca9bcf25a05b916750e861fb63957127db6c0f59246354e",
+      "engine": "multi",
+      "events_schema": "harness-events/v3",
+      "fidelity": {
+        "equivalence": {
+          "coverage_complete": false,
+          "definition": "equivalent = n gate met and all 95% CIs inside margins for every reference family exercised by the harness; reference families absent from the harness are listed in not_exercised_families (tool_mix metrics report coverage) and do not by themselves block the per-family verdict; deviates = CI wholly outside a margin or point beyond deviation bound; inconclusive = CI straddles margin; insufficient_n = below sample gate; no_reference = family absent from J1",
+          "families": {
+            "batch_script": {
+              "metrics": {},
+              "n_harness": 2,
+              "n_j1": 1765,
+              "reason": "sample-size gate not met (harness 2 < 20 or J1 1765 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "edit_file": {
+              "metrics": {},
+              "n_harness": 9,
+              "n_j1": 0,
+              "reason": "no J1 reference rows for this family",
+              "status": "no_reference"
+            },
+            "grep": {
+              "metrics": {},
+              "n_harness": 6,
+              "n_j1": 821,
+              "reason": "sample-size gate not met (harness 6 < 20 or J1 821 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_build": {
+              "metrics": {},
+              "n_harness": 6,
+              "n_j1": 4127,
+              "reason": "sample-size gate not met (harness 6 < 20 or J1 4127 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "run_pytest": {
+              "metrics": {},
+              "n_harness": 5,
+              "n_j1": 3450,
+              "reason": "sample-size gate not met (harness 5 < 20 or J1 3450 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            },
+            "view_file": {
+              "metrics": {},
+              "n_harness": 12,
+              "n_j1": 2866,
+              "reason": "sample-size gate not met (harness 12 < 20 or J1 2866 < 30); equivalence not tested",
+              "status": "insufficient_n"
+            }
+          },
+          "margins": {
+            "failure_rate_diff_note": "descriptive only; J1 failure uses shell rc!=0",
+            "ks": [
+              0.0,
+              0.4
+            ],
+            "median_ratio": [
+              0.5,
+              2.0
+            ],
+            "p90_ratio": [
+              0.4,
+              2.5
+            ]
+          },
+          "method": "TOST-style percentile bootstrap equivalence test (pre-registered margins)",
+          "not_exercised_families": [],
+          "overall_tool_status": "inconclusive",
+          "sample_size_gate": {
+            "min_n_harness": 20,
+            "min_n_j1": 30
+          },
+          "unreferenced_families": [
+            "edit_file"
+          ],
+          "verdict": "insufficient_n",
+          "verdict_reason": "sample-size gate not met for: batch_script,grep,run_build,run_pytest,view_file"
+        },
+        "failures": 2,
+        "j1_exists": true,
+        "j1_sha256": "f5e47cc8b092f03beed4eb47a95f9d269a714de2cae2667240aa0078946b7c8d",
+        "reference_ok": true,
+        "report_present": true,
+        "verdict": "fail",
+        "warnings": 7
+      },
+      "fidelity_gate": "record",
+      "harness_version": "1.0.0",
+      "load": "program_profiling/loads/multi-hetero.json",
+      "load_sha256": "9e4a863a2ef59187067a1c879564f1e1eb3ec20d6dfc7ddb72cb7f4193a1b9f8",
+      "metrics": {
+        "cached_tokens_sum": 0,
+        "completed_programs": 4,
+        "completion_tokens_sum": 0,
+        "ctx_max": 21209,
+        "engine_kind": "multi",
+        "error_programs": 0,
+        "events": 212,
+        "fake_tool_events": 40,
+        "first_token": 40,
+        "first_token_non_null": 40,
+        "incomplete_programs": 0,
+        "inf_model_s_sum": 362.944,
+        "outcome_programs_sum": 4,
+        "outcome_sum_matches_started": true,
+        "pause": 6,
+        "program_end": 4,
+        "programs": 4,
+        "prompt_tokens_sum": 0,
+        "req": 40,
+        "req_end": 40,
+        "tool": 40,
+        "tool_failed": 29,
+        "tool_families": {
+          "batch_script": 2,
+          "edit_file": 9,
+          "grep": 6,
+          "run_build": 6,
+          "run_pytest": 5,
+          "view_file": 12
+        },
+        "tool_long30": 7,
+        "tool_model_s_sum": 486.17,
+        "tool_start": 40
+      },
+      "source_sha256": {
+        "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "arrival.py": "1f85b0772d5cc43edd04ea1c1349cae6ab0cb61ec91629d409276a0af692d80b",
+        "backend_info.py": "8ba8386bf587f0712e4fdf7d2b2e2ff37e7d621d8de0512a62a30b328cae9bc3",
+        "events_schema.py": "da7037ecafe2f4ff0fb11e91c8947dbac8d7a6f8537ffc728ac3a80e1b67ce56",
+        "loop.py": "cb6199ed4dfb63fd1ba2031fe8ceaa400797ab6376c304da946ea86070587281",
+        "multi.py": "2c92030a5f2f68fe6ade2a90aaa51b3f589dd5072b925cd41f50437140f13a71",
+        "pauses.py": "2871da3447a611ad0d56de66f751f3c165e4999f7c2f3a123fbad2463a521c7b",
+        "phases.py": "909744001fa531ef29ef821c4228546d5cc5593e11a11042d1760d097f637454",
+        "pred_model.json": "eeba07dd508acaa1a010d5231da2386d82150853c35608aa642247dac191ba95",
+        "pred_online.py": "d52b74eb26b3e29a453b5814b2103775fba27330e0568eea563f06157b81a3fb",
+        "run.py": "fd8dc286b6aaaaf36d315459992f3b2413e2191ed8e052e6ce88f901afe7f9af",
+        "sim.py": "7f08754c74ff82e14697630bc4a2ecb99de772d56d76b45109cfdc52ba7de05c",
+        "tasks.py": "6ca56c2447659a2c4d575d10ed08a27b7258dd7a1ec30a43410b189b76d5fe2b",
+        "tool_joint.py": "af33f83390d65e383ee78268c49c77b815959d5c982ecf719b354419b8b7018c",
+        "tool_time.json": "92db4a5fe3fc68b7970ea2f8e3538ba4e174ac3510b1d9c96f8e07d93500a56b",
+        "tool_time.py": "4f2ca4712dbb661f62059c36ce22c263cebf1c98140ff36d7a1e77df17119171",
+        "tools.py": "915276fe731a6b8732b24d57cb84191559a38b2ab324d8aabe1ce3d3a358bf84",
+        "trajectory.py": "753ca948e00ba4dc80ca384f81a8387664318c229c815bd64e4f7b50edca5740",
+        "version.py": "655eba7df6c563855f5b9683ad80872c3191596b6c82b670cb90e787aed9fe1f",
+        "workload.py": "37105760dbed33c48a0370f25269d88300ab410f500eeb08045a129e873ae3d2"
+      },
+      "validation": {
+        "errors": 0,
+        "ok": true,
+        "warnings": 0
+      }
+    }
+  },
+  "events_schema": "harness-events/v3",
+  "generated_at": "2026-12-20T15:05:43+0800",
+  "harness_version": "1.0.0",
+  "notes": [
+    "digest and metrics are path/time-independent; generated by program_profiling/benchmark.py",
+    "check_policy=exact compares digest+metrics exactly; check_policy=contract checks structural contract and records reference digest/metrics",
+    "suite defines 10 scenarios; fidelity_gate counts: off=0, record=9, warn=0, fail=0, equiv=1",
+    "fidelity_gate is an explicit per-scenario policy (off|record|warn|fail|equiv); record only requires a fidelity report to exist and does NOT block check (ok=true is a generator-contract result, not a fidelity pass); equiv blocks check unless the sample-gated equivalence verdict is 'equivalent'",
+    "entries and baseline include harness_version/events_schema/source_sha256/config_fp; check rejects stale results whose source or config disagrees",
+    "update baseline intentionally with: program-profiling benchmark update-baseline --out-dir logs/benchmark",
+    "explicitly dropped skipped scenarios (not verified in this baseline): loop-real-npu"
+  ],
+  "schema": "harness-benchmark-baseline/v2",
+  "source_sha256": {
+    "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+    "arrival.py": "1f85b0772d5cc43edd04ea1c1349cae6ab0cb61ec91629d409276a0af692d80b",
+    "backend_info.py": "8ba8386bf587f0712e4fdf7d2b2e2ff37e7d621d8de0512a62a30b328cae9bc3",
+    "events_schema.py": "da7037ecafe2f4ff0fb11e91c8947dbac8d7a6f8537ffc728ac3a80e1b67ce56",
+    "loop.py": "cb6199ed4dfb63fd1ba2031fe8ceaa400797ab6376c304da946ea86070587281",
+    "multi.py": "2c92030a5f2f68fe6ade2a90aaa51b3f589dd5072b925cd41f50437140f13a71",
+    "pauses.py": "2871da3447a611ad0d56de66f751f3c165e4999f7c2f3a123fbad2463a521c7b",
+    "phases.py": "909744001fa531ef29ef821c4228546d5cc5593e11a11042d1760d097f637454",
+    "pred_model.json": "eeba07dd508acaa1a010d5231da2386d82150853c35608aa642247dac191ba95",
+    "pred_online.py": "d52b74eb26b3e29a453b5814b2103775fba27330e0568eea563f06157b81a3fb",
+    "run.py": "fd8dc286b6aaaaf36d315459992f3b2413e2191ed8e052e6ce88f901afe7f9af",
+    "sim.py": "7f08754c74ff82e14697630bc4a2ecb99de772d56d76b45109cfdc52ba7de05c",
+    "tasks.py": "6ca56c2447659a2c4d575d10ed08a27b7258dd7a1ec30a43410b189b76d5fe2b",
+    "tool_joint.py": "af33f83390d65e383ee78268c49c77b815959d5c982ecf719b354419b8b7018c",
+    "tool_time.json": "92db4a5fe3fc68b7970ea2f8e3538ba4e174ac3510b1d9c96f8e07d93500a56b",
+    "tool_time.py": "4f2ca4712dbb661f62059c36ce22c263cebf1c98140ff36d7a1e77df17119171",
+    "tools.py": "915276fe731a6b8732b24d57cb84191559a38b2ab324d8aabe1ce3d3a358bf84",
+    "trajectory.py": "753ca948e00ba4dc80ca384f81a8387664318c229c815bd64e4f7b50edca5740",
+    "version.py": "655eba7df6c563855f5b9683ad80872c3191596b6c82b670cb90e787aed9fe1f",
+    "workload.py": "37105760dbed33c48a0370f25269d88300ab410f500eeb08045a129e873ae3d2"
+  },
+  "suite": "harness-benchmark-p1",
+  "suite_schema": "harness-benchmark-suite/v2",
+  "suite_sha256": "704ceb1548390ea4e47b592dfb78b239e39ac9048a25731510bc4252615e0e5a"
+}

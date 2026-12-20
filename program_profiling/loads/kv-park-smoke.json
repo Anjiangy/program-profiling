@@ -1,0 +1,26 @@
+{
+  "name": "kv-park-smoke",
+  "desc": "short real-engine smoke for KV park/restore loop wiring: 2 programs, 2 different tasks, park_restore policy",
+  "workload": "multi_turn",
+  "programs": 2,
+  "seed": 9201,
+  "max_steps": 4,
+  "min_requests": 3,
+  "min_tools": 1,
+  "max_tokens": 120,
+  "task_set": "all",
+  "task_ids": ["unit", "batch"],
+  "time_scale": 0.05,
+  "max_tool_s": 0,
+  "p_fail": 0.0,
+  "joint_outcome": false,
+  "kv_policy": "park_restore",
+  "kv_park_url": "http://127.0.0.1:8121",
+  "kv_release_on_exit": true,
+  "kv_timeout": 60,
+  "kv_no_stats": false,
+  "program_profiles": [
+    {"name": "s0", "tool_time_model": "short", "tool_time_scale": 1.0},
+    {"name": "s1", "tool_time_model": "short", "tool_time_scale": 20.0}
+  ]
+}

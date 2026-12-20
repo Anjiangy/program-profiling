@@ -1,0 +1,35 @@
+{
+  "name": "real-multi-hetero",
+  "desc": "Loop/real-model counterpart of synthetic multi-hetero: 4 heterogeneous profiles (short/short/heavy-long/mixed), 4 programs x 10 requests, same seed/tool-time scale; min_requests=10/min_tools=9 preserves 10 req per program.",
+  "workload": "multi_turn",
+  "programs": 4,
+  "turns": 10,
+  "seed": 61,
+  "max_steps": 10,
+  "min_requests": 10,
+  "min_tools": 9,
+  "time_scale": 0.002,
+  "task_set": "all",
+  "program_profiles": [
+    {
+      "name": "p0-reasoning-heavy-short",
+      "tool_time_model": "short"
+    },
+    {
+      "name": "p1-acting-heavy-short",
+      "tool_time_model": "short"
+    },
+    {
+      "name": "p2-acting-heavy-long",
+      "tool_time_model": "heavy",
+      "long_tool_prob": 0.6,
+      "long_tool_threshold": 30,
+      "long_tool_median": 45,
+      "long_tool_sigma": 0.55
+    },
+    {
+      "name": "p3-balanced-mixed",
+      "tool_time_model": "mixed"
+    }
+  ]
+}

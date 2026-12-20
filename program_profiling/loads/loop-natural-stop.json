@@ -1,0 +1,20 @@
+{
+  "name": "loop-natural-stop",
+  "desc": "Natural stop / truncation boundary group: 4 programs with different request/tool minimums, including one min_requests > max_steps (truncated) and one tool minimum that rejects the final reply",
+  "workload": "multi_turn",
+  "programs": 4,
+  "turns": 7,
+  "seed": 733,
+  "max_steps": 7,
+  "min_requests": 2,
+  "min_tools": 1,
+  "time_scale": 0.01,
+  "task_set": "rotate",
+  "joint_outcome": true,
+  "program_profiles": [
+    {"name": "p0-short-stop", "tool_time_model": "short", "turns": 4, "max_steps": 4, "min_requests": 2, "min_tools": 1},
+    {"name": "p1-natural", "tool_time_model": "mixed", "turns": 7, "max_steps": 7, "min_requests": 5, "min_tools": 2},
+    {"name": "p2-truncated", "tool_time_model": "heavy", "turns": 6, "max_steps": 6, "min_requests": 7, "min_tools": 2},
+    {"name": "p3-tool-minimum", "tool_time_model": "short", "turns": 6, "max_steps": 6, "min_requests": 2, "min_tools": 6}
+  ]
+}

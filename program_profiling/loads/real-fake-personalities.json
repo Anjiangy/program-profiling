@@ -1,0 +1,42 @@
+{
+  "name": "real-fake-personalities",
+  "desc": "controlled real-inference x fake-tool experiment: identical Qwen2.5-14B-Instruct task, 20 programs (5 seeds x 4 tool-time personalities), >=12 requests / >=10 tool calls per program; only the fake-tool duration distribution differs between profiles",
+  "workload": "multi_turn",
+  "programs": 20,
+  "seed": 9001,
+  "max_steps": 16,
+  "min_requests": 12,
+  "min_tools": 10,
+  "max_tokens": 200,
+  "task_set": "single",
+  "time_scale": 1.0,
+  "max_tool_s": 0,
+  "p_fail": 0.0,
+  "joint_outcome": true,
+  "program_profiles": [
+    {
+      "name": "p0-reasoning-heavy-short",
+      "tool_time_model": "short",
+      "tool_time_scale": 1.0
+    },
+    {
+      "name": "p1-acting-heavy-short",
+      "tool_time_model": "short",
+      "tool_time_scale": 20.0
+    },
+    {
+      "name": "p2-acting-heavy-long",
+      "tool_time_model": "heavy",
+      "tool_time_scale": 1.0,
+      "long_tool_prob": 0.55,
+      "long_tool_threshold": 30,
+      "long_tool_median": 45,
+      "long_tool_sigma": 0.55
+    },
+    {
+      "name": "p3-balanced-mixed",
+      "tool_time_model": "mixed",
+      "tool_time_scale": 0.4
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "agentic-long",
+  "desc": "Agentic-trajectory synthetic load: 4 programs, up to 48 turns, 24-64 turn target with explore/edit/test/verify/polish loops and 1-3 fake tool calls per turn",
+  "workload": "multi_turn",
+  "programs": 4,
+  "turns": 48,
+  "seed": 71,
+  "l0": 8000,
+  "growth": 500,
+  "growth_sigma": 0.25,
+  "inf_s": 3.0,
+  "inf_ctx_us": 120,
+  "time_scale": 0.0015,
+  "max_tool_s": 0,
+  "arrival_model": "poisson",
+  "arrival_rate": 1.5,
+  "arrival_shape": 2.0,
+  "pause_model": "lognormal",
+  "pause_prob": 0.12,
+  "pause_median": 4.0,
+  "tool_time_model": "short",
+  "trajectory_model": "agentic",
+  "min_turns": 24,
+  "length_model": "long",
+  "max_tools_per_turn": 3,
+  "tool_mix": [
+    ["view_file", 26],
+    ["grep", 20],
+    ["edit_file", 12],
+    ["run_pytest", 18],
+    ["run_build", 12],
+    ["batch_script", 12]
+  ],
+  "program_profiles": [
+    {
+      "name": "agentic-reasoning-short",
+      "tool_time_model": "short",
+      "inf_s": 4.0,
+      "inf_ctx_us": 120,
+      "growth": 700,
+      "l0": 8000
+    },
+    {
+      "name": "agentic-acting-short",
+      "tool_time_model": "short",
+      "inf_s": 0.5,
+      "growth": 300,
+      "l0": 4000
+    },
+    {
+      "name": "agentic-longctx",
+      "tool_time_model": "short",
+      "inf_s": 2.0,
+      "growth": 1100,
+      "l0": 8000
+    },
+    {
+      "name": "agentic-balanced",
+      "tool_time_model": "short",
+      "inf_s": 8.0,
+      "growth": 600,
+      "l0": 8000
+    }
+  ]
+}

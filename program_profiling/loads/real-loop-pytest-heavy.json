@@ -1,0 +1,28 @@
+{
+  "name": "real-loop-pytest-heavy",
+  "desc": "Real-backend equivalent of benchmark loop-pytest-heavy: same 2 programs x 12 requests, e2e task, heavy/mixed+failed tools. Adds min_requests=12/min_tools=11 to preserve 24 req / 22 tool mock shape.",
+  "workload": "multi_turn",
+  "programs": 2,
+  "turns": 12,
+  "seed": 202,
+  "max_steps": 12,
+  "min_requests": 12,
+  "min_tools": 11,
+  "time_scale": 0.002,
+  "task_set": "e2e",
+  "program_profiles": [
+    {
+      "name": "p0-heavy",
+      "tool_time_model": "heavy",
+      "long_tool_prob": 0.55,
+      "long_tool_threshold": 30,
+      "long_tool_median": 45,
+      "long_tool_sigma": 0.55
+    },
+    {
+      "name": "p1-mixed-fail",
+      "tool_time_model": "mixed",
+      "p_fail": 0.1
+    }
+  ]
+}

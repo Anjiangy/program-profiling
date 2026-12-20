@@ -1,0 +1,34 @@
+#!/bin/sh
+# Program Profiling shell launcher (POSIX sh / bash / zsh / Git Bash / WSL).
+set -eu
+
+self="$0"
+while [ -L "$self" ]; do
+  dir=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd)
+  link=$(readlink "$self")
+  case "$link" in
+    /*) self="$link" ;;
+    *) self="$dir/$link" ;;
+  esac
+done
+ROOT=$(CDPATH= cd -- "$(dirname -- "$self")/.." && pwd)
+
+if [ -n "${PROGRAM_PROFILING_PYTHON:-}" ]; then
+  PY="$PROGRAM_PROFILING_PYTHON"
+else
+  PY=""
+  for cand in python3 python; do
+    if command -v "$cand" >/dev/null 2>&1 &&
+       "$cand" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)' >/dev/null 2>&1; then
+      PY="$cand"
+      break
+    fi
+  done
+fi
+if [ -z "$PY" ]; then
+  echo "program-profiling: Python >= 3.11 not found in PATH" >&2
+  echo "  set PROGRAM_PROFILING_PYTHON=/path/to/python to use a specific interpreter" >&2
+  exit 127
+fi
+
+exec "$PY" "$ROOT/program_profiling/cli.py" "$@"

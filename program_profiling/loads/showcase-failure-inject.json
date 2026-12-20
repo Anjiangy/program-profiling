@@ -1,0 +1,35 @@
+{
+ "name": "showcase-failure-inject",
+ "desc": "Showcase knob 4: injected tool failure rate p_fail 0 vs 0.5 under real inference; 2 profiles x 3 seeds = 6 programs",
+ "workload": "multi_turn",
+ "programs": 6,
+ "seed": 7711,
+ "pairing": "cross",
+ "repeats": 3,
+ "task_set": "single",
+ "task_ids": [
+  "pytest_e2e"
+ ],
+ "max_steps": 16,
+ "min_requests": 7,
+ "min_tools": 6,
+ "max_tokens": 200,
+ "time_scale": 1.0,
+ "max_tool_s": 0,
+ "p_fail": 0.0,
+ "joint_outcome": false,
+ "tool_time_model": "short",
+ "tool_time_scale": 1.0,
+ "growth_words": 0,
+ "ctx_prefix": 0,
+ "program_profiles": [
+  {
+   "name": "fail-0",
+   "p_fail": 0.0
+  },
+  {
+   "name": "fail-50",
+   "p_fail": 0.5
+  }
+ ]
+}
